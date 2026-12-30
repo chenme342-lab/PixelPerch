@@ -837,7 +837,7 @@ impl Win {
     }
 
     fn add_fullscreen_ignore(&mut self, entry: &str) {
-        if self.view.cfg.island.fullscreen_ignore.iter().any(|a| a.eq_ignore_ascii_case(entry)) {
+        if self.view.cfg.island.fullscreen_ignore.iter().any(|a| crate::window::foreground::same_ignore_entry(a, entry)) {
             self.view.ignore_said = Some(k!("Already in the list."));
             return;
         }
@@ -1445,7 +1445,7 @@ const IGNORE_GAP: f32 = 10.0;
 const IGNORE_BTN_H: f32 = 30.0;
 
 fn available_open_apps<'a>(ignored: &[String], open: &'a [String]) -> Vec<&'a String> {
-    open.iter().filter(|a| !ignored.iter().any(|g| g.eq_ignore_ascii_case(a))).collect()
+    open.iter().filter(|a| !ignored.iter().any(|g| crate::window::foreground::same_ignore_entry(g, a))).collect()
 }
 
 fn fullscreen_ignore_height(ignored: &[String], open: &[String], w: f32) -> f32 {
@@ -1959,12 +1959,12 @@ mod tests {
     #[test]
     fn fullscreen_ignore_draws_and_normalizes_pasted_entries() {
         assert_eq!(normalize_ignore_entry("  \n  "), None);
-        assert_eq!(normalize_ignore_entry("\"D:\\Games\\WuwaTappo\\WuwaTappo.exe\""), Some("WuwaTappo.exe".into()));
-        assert_eq!(normalize_ignore_entry("  Wuwa Tappo  \nsecond line"), Some("Wuwa Tappo".into()));
+        assert_eq!(normalize_ignore_entry("\"C:\\Apps\\DesktopPet\\DesktopPet.exe\""), Some("DesktopPet.exe".into()));
+        assert_eq!(normalize_ignore_entry("  Desktop Pet  \nsecond line"), Some("Desktop Pet".into()));
 
         let mut v = view("General", Pointer::default());
-        v.cfg.island.fullscreen_ignore = vec!["WuwaTappo.exe".into()];
-        v.open_apps = vec!["WuwaTappo.exe".into(), "chrome.exe".into()];
+        v.cfg.island.fullscreen_ignore = vec!["DesktopPet.exe".into(), "über.exe".into()];
+        v.open_apps = vec!["DesktopPet.exe".into(), "ÜBER.exe".into(), "browser.exe".into()];
         let rows = &v.pages[v.page].rows;
         let i = rows.iter().position(|r| matches!(r.control, Control::FullscreenIgnore)).expect("its row");
         let h = v.row_height(&rows[i]);
@@ -1972,9 +1972,9 @@ mod tests {
         crate::ui::painter::shot::take("settings-fullscreen-ignore", 720, h as u32, |p| {
             v.draw_row(p, RectF { x: 0.0, y: 0.0, w: v.content_w(), h }, i, &rows[i], &mut hits)
         });
-        assert!(hits.iter().any(|(_, hit)| matches!(hit, Hit::IgnoreRemove(a) if a == "WuwaTappo.exe")));
-        assert!(hits.iter().any(|(_, hit)| matches!(hit, Hit::IgnoreAdd(a) if a == "chrome.exe")));
-        assert!(!hits.iter().any(|(_, hit)| matches!(hit, Hit::IgnoreAdd(a) if a == "WuwaTappo.exe")));
+        assert!(hits.iter().any(|(_, hit)| matches!(hit, Hit::IgnoreRemove(a) if a == "DesktopPet.exe")));
+        assert!(hits.iter().any(|(_, hit)| matches!(hit, Hit::IgnoreAdd(a) if a == "browser.exe")));
+        assert!(!hits.iter().any(|(_, hit)| matches!(hit, Hit::IgnoreAdd(a) if a == "DesktopPet.exe" || a == "ÜBER.exe")));
         assert!(hits.iter().any(|(_, hit)| matches!(hit, Hit::IgnorePaste)));
         for (r, _) in &hits {
             assert!(r.x >= 0.0 && r.x + r.w <= v.content_w() && r.y + r.h <= h, "{r:?}");

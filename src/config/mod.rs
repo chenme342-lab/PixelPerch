@@ -183,7 +183,7 @@ pub struct IslandCfg {
     /// Keeps the clock pill visible even when a fullscreen app is open.
     pub fullscreen_clock: bool,
     /// Apps excluded from fullscreen and maximised-window detection
-    /// (exe name such as `WuwaTappo.exe`, process name, or window title).
+    /// (exe name such as `DesktopPet.exe`, process name, or window title).
     pub fullscreen_ignore: Vec<String>,
     pub dodge: Dodge,
     pub idle: Idle,
@@ -1549,8 +1549,8 @@ dodge = \"off\"").unwrap().island.dodge, Dodge::Off);
     fn fullscreen_ignore_defaults_empty_and_parses() {
         assert!(parse("").unwrap().island.fullscreen_ignore.is_empty());
         assert_eq!(
-            parse("[island]\nfullscreen_ignore = [\"WuwaTappo.exe\", \"Wallpaper\"]\n").unwrap().island.fullscreen_ignore,
-            vec!["WuwaTappo.exe".to_string(), "Wallpaper".to_string()]
+            parse("[island]\nfullscreen_ignore = [\"DesktopPet.exe\", \"Overlay\"]\n").unwrap().island.fullscreen_ignore,
+            vec!["DesktopPet.exe".to_string(), "Overlay".to_string()]
         );
     }
 }
