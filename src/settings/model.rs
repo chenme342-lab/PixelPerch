@@ -4,7 +4,6 @@
 use std::ops::Range;
 
 use crate::config::{Backdrop, Rgba, BarApps, BatteryOpens, QuickButton, StartLogo, BarEdge, BarHide, BarMonitors, BarShape, BarSpeed, BarWidth, ClockDate, Config, Dodge, FollowMode, Idle, OpenOn, Opens, PANELS, Shape, SortBy, VerticalAlign, with_panel};
-use crate::i18n::Lang;
 use crate::layout::{OPEN_WIDTH_MIN, SLIM_H_MAX, SLIM_H_MIN};
 use crate::panels::PanelId;
 use crate::window::hotkeys::Hotkey;
@@ -54,8 +53,6 @@ pub enum Control {
     AiAdd,
     /// The music player the island follows.
     Player,
-    /// The languages as chips (`general.language`).
-    Language,
     /// The icons by the clock: on the dock, or under "^" (#399).
     TrayIcons,
 }
@@ -93,7 +90,6 @@ impl Control {
                 | Control::Backup
                 | Control::Updates
                 | Control::Calendars
-                | Control::Language
                 | Control::AiAssistants
                 | Control::AiAdd
                 | Control::Player
@@ -249,7 +245,6 @@ pub fn pages() -> Vec<Page> {
                     k!("Wider while music plays, with the title and artist beside the cover"),
                     toggle("island", "music_title", |c| c.island.music_title),
                 ),
-                row(k!("Language"), k!("Of the words in the island, the dock and Settings"), Control::Language),
             ],
         },
         Page {
@@ -718,17 +713,6 @@ pub fn slider_toml(v: f32, step: f32) -> String {
     if step >= 1.0 && v.fract() == 0.0 { format!("{}", v as i64) } else { format!("{v:.1}") }
 }
 
-/// The choices of `general.language`: its value and what the chip says,
-/// following Windows first. Each language's name is in its own words.
-pub fn languages() -> Vec<(&'static str, &'static str)> {
-    std::iter::once((crate::i18n::SYSTEM, k!("Same as Windows"))).chain(Lang::ALL.into_iter().map(|l| (l.code(), l.native_name()))).collect()
-}
-
-/// Which of `languages` is chosen: an unknown value follows Windows.
-pub fn chosen_language(value: &str) -> &'static str {
-    Lang::from_code(value).map_or(crate::i18n::SYSTEM, Lang::code)
-}
-
 /// What a switch turned `on` needs on too: the line is on the Show desktop strip.
 pub fn needs(table: &str, key: &str, on: bool) -> Option<&'static str> {
     (on && (table, key) == ("taskbar", "desktop_line")).then_some("desktop")
@@ -833,7 +817,7 @@ mod tests {
 
     #[test]
     fn rows_are_grouped_into_cards() {
-        assert_eq!(cards_of("General"), [0..3, 3..4, 4..7, 7..8, 8..11, 11..15, 15..16]);
+        assert_eq!(cards_of("General"), [0..3, 3..4, 4..7, 7..8, 8..11, 11..15]);
         // The theme cards stand alone; sizes and corners each have their own card.
         assert_eq!(cards_of("Appearance"), [0..1, 1..5, 5..10, 10..13]);
         let behaviour = cards_of("Behaviour");
@@ -861,23 +845,6 @@ mod tests {
                 assert_ne!(a.colour, b.colour, "{} and {}", a.title, b.title);
             }
         }
-    }
-
-    #[test]
-    fn every_language_is_offered_after_following_windows() {
-        let all = languages();
-        assert_eq!(all.len(), 15);
-        assert!(all.iter().any(|&(v, name)| v == "he" && name == "עברית"));
-        assert_eq!(all[0], ("system", "Same as Windows"));
-        assert!(all.iter().any(|&(v, name)| v == "zh-CN" && name == "简体中文"));
-        assert!(all.iter().any(|&(v, name)| v == "zh-TW" && name == "繁體中文"));
-        for (v, _) in &all {
-            let text = set_value("", "general", "language", &toml_string(v));
-            assert_eq!(crate::config::parse(&text).expect("language parses").general.language, *v);
-            assert_eq!(chosen_language(v), *v);
-        }
-        assert_eq!(chosen_language("tlh"), "system");
-        assert_eq!(chosen_language("PT-br"), "pt-BR");
     }
 
     #[test]

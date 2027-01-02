@@ -91,8 +91,6 @@ fn run() -> Result<()> {
         taskbar::icon_helper::run();
         return Ok(());
     }
-    // The words' language, for the setup window too.
-    i18n::apply(&app::load_startup_config().0.general.language);
     // Installing, updating, removing.
     let exe = std::env::current_exe().unwrap_or_default();
     let args = &args[1.min(args.len())..];
@@ -119,10 +117,6 @@ fn run() -> Result<()> {
         // A run that ended without restoring Windows' taskbar left a marker.
         // With the dock on, it takes over the taskbar as it is, still hidden.
         let (cfg, cfg_text, cfg_err) = app::load_startup_config();
-        // A restored backup's may be another, and the first read may have failed.
-        if cfg_text.is_some() {
-            i18n::apply(&cfg.general.language);
-        }
         if !taskbar::takes_over(&cfg.taskbar) {
             taskbar::explorer::recover_at_startup();
         }

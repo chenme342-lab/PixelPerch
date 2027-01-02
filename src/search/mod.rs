@@ -13,7 +13,7 @@ pub mod shell;
 use std::collections::HashMap;
 
 use crate::events::AppEvent;
-use crate::i18n::{Lang, fold, tr, trf};
+use crate::i18n::{fold, tr, trf};
 use pages::{PAGES, TOOLS};
 
 /// An app from Windows' Applications folder.
@@ -185,135 +185,18 @@ fn short_folder(dir: &str) -> String {
     }
 }
 
-/// Common requests in the UI language. Use exact phrases so a short
-/// fragment does not crowd apps or files out of the list.
-fn local_page(lang: Lang, query: &str) -> Option<&'static str> {
-    if lang == Lang::En {
-        return None;
-    }
-    let mut q = query.trim().to_lowercase();
-    if lang == Lang::Tr {
-        q = q.replace("i\u{307}", "i");
-    }
-    match (lang, q.as_str()) {
-        (Lang::ZhCn, "卸载软件") => Some("Installed apps"),
-        (Lang::ZhCn, "分辨率") => Some("Display"),
-        (Lang::ZhCn, "深色模式") => Some("Colors"),
-        (Lang::ZhCn, "壁纸") => Some("Background"),
-        (Lang::ZhCn, "音频输出") => Some("Sound"),
-        (Lang::ZhCn, "无线网络") => Some("Wi-Fi"),
-        (Lang::ZhCn, "节电模式") => Some("Power and battery"),
-        (Lang::ZhCn, "字号") => Some("Text size"),
-        (Lang::ZhCn, "时区") => Some("Date and time"),
-        (Lang::ZhTw, "解除安裝應用程式") => Some("Installed apps"),
-        (Lang::ZhTw, "解析度") => Some("Display"),
-        (Lang::ZhTw, "深色模式") => Some("Colors"),
-        (Lang::ZhTw, "桌布") => Some("Background"),
-        (Lang::ZhTw, "音訊輸出") => Some("Sound"),
-        (Lang::ZhTw, "聲音輸出") => Some("Sound"),
-        (Lang::ZhTw, "無線網路") => Some("Wi-Fi"),
-        (Lang::ZhTw, "省電模式") => Some("Power and battery"),
-        (Lang::ZhTw, "文字大小") => Some("Text size"),
-        (Lang::ZhTw, "時區") => Some("Date and time"),
-        (Lang::Vi, "gỡ ứng dụng") => Some("Installed apps"),
-        (Lang::Vi, "độ phân giải") => Some("Display"),
-        (Lang::Vi, "chế độ tối") => Some("Colors"),
-        (Lang::Vi, "hình nền máy tính") => Some("Background"),
-        (Lang::Vi, "đầu ra âm thanh") => Some("Sound"),
-        (Lang::Vi, "mạng không dây") => Some("Wi-Fi"),
-        (Lang::Vi, "tiết kiệm pin") => Some("Power and battery"),
-        (Lang::Vi, "cỡ chữ") => Some("Text size"),
-        (Lang::Vi, "múi giờ") => Some("Date and time"),
-        (Lang::Ru, "удалить программу") => Some("Installed apps"),
-        (Lang::Ru, "разрешение экрана") => Some("Display"),
-        (Lang::Ru, "тёмная тема") => Some("Colors"),
-        (Lang::Ru, "обои") => Some("Background"),
-        (Lang::Ru, "вывод звука") => Some("Sound"),
-        (Lang::Ru, "беспроводная сеть") => Some("Wi-Fi"),
-        (Lang::Ru, "экономия заряда") => Some("Power and battery"),
-        (Lang::Ru, "размер шрифта") => Some("Text size"),
-        (Lang::Ru, "часовой пояс") => Some("Date and time"),
-        (Lang::Ko, "프로그램 제거") => Some("Installed apps"),
-        (Lang::Ko, "해상도") => Some("Display"),
-        (Lang::Ko, "다크 모드") => Some("Colors"),
-        (Lang::Ko, "바탕 화면 배경") => Some("Background"),
-        (Lang::Ko, "오디오 출력") => Some("Sound"),
-        (Lang::Ko, "무선 네트워크") => Some("Wi-Fi"),
-        (Lang::Ko, "배터리 절약") => Some("Power and battery"),
-        (Lang::Ko, "글자 크기") => Some("Text size"),
-        (Lang::Ko, "시간대") => Some("Date and time"),
-        (Lang::Ja, "アンインストール") => Some("Installed apps"),
-        (Lang::Ja, "解像度") => Some("Display"),
-        (Lang::Ja, "ダークモード") => Some("Colors"),
-        (Lang::Ja, "壁紙") => Some("Background"),
-        (Lang::Ja, "音声出力") => Some("Sound"),
-        (Lang::Ja, "無線lan") => Some("Wi-Fi"),
-        (Lang::Ja, "バッテリー節約") => Some("Power and battery"),
-        (Lang::Ja, "文字サイズ") => Some("Text size"),
-        (Lang::Ja, "タイムゾーン") => Some("Date and time"),
-        (Lang::Hi, "ऐप हटाएँ") => Some("Installed apps"),
-        (Lang::Hi, "स्क्रीन रिज़ॉल्यूशन") => Some("Display"),
-        (Lang::Hi, "डार्क मोड") => Some("Colors"),
-        (Lang::Hi, "वॉलपेपर") => Some("Background"),
-        (Lang::Hi, "ऑडियो आउटपुट") => Some("Sound"),
-        (Lang::Hi, "वाईफाई") => Some("Wi-Fi"),
-        (Lang::Hi, "बैटरी सेवर") => Some("Power and battery"),
-        (Lang::Hi, "फ़ॉन्ट का आकार") => Some("Text size"),
-        (Lang::Hi, "समय क्षेत्र") => Some("Date and time"),
-        (Lang::PtBr, "desinstalar programa") => Some("Installed apps"),
-        (Lang::PtBr, "resolução") => Some("Display"),
-        (Lang::PtBr, "modo escuro") => Some("Colors"),
-        (Lang::PtBr, "papel de parede") => Some("Background"),
-        (Lang::PtBr, "saída de áudio") => Some("Sound"),
-        (Lang::PtBr, "rede sem fio") => Some("Wi-Fi"),
-        (Lang::PtBr, "economia de bateria") => Some("Power and battery"),
-        (Lang::PtBr, "tamanho da fonte") => Some("Text size"),
-        (Lang::PtBr, "fuso horário") => Some("Date and time"),
-        (Lang::Es, "desinstalar programa") => Some("Installed apps"),
-        (Lang::Es, "resolución") => Some("Display"),
-        (Lang::Es, "modo oscuro") => Some("Colors"),
-        (Lang::Es, "fondo de pantalla") => Some("Background"),
-        (Lang::Es, "salida de audio") => Some("Sound"),
-        (Lang::Es, "red inalámbrica") => Some("Wi-Fi"),
-        (Lang::Es, "ahorro de batería") => Some("Power and battery"),
-        (Lang::Es, "tamaño de letra") => Some("Text size"),
-        (Lang::Es, "zona horaria") => Some("Date and time"),
-        (Lang::Fr, "désinstaller une application") => Some("Installed apps"),
-        (Lang::Fr, "résolution") => Some("Display"),
-        (Lang::Fr, "mode sombre") => Some("Colors"),
-        (Lang::Fr, "fond d’écran" | "fond d'écran") => Some("Background"),
-        (Lang::Fr, "sortie audio") => Some("Sound"),
-        (Lang::Fr, "réseau sans fil") => Some("Wi-Fi"),
-        (Lang::Fr, "économiseur de batterie") => Some("Power and battery"),
-        (Lang::Fr, "taille de police") => Some("Text size"),
-        (Lang::Fr, "fuseau horaire") => Some("Date and time"),
-        (Lang::De, "programm deinstallieren") => Some("Installed apps"),
-        (Lang::De, "auflösung") => Some("Display"),
-        (Lang::De, "dunkler modus") => Some("Colors"),
-        (Lang::De, "hintergrundbild") => Some("Background"),
-        (Lang::De, "audioausgabe") => Some("Sound"),
-        (Lang::De, "funknetz") => Some("Wi-Fi"),
-        (Lang::De, "energiesparmodus") => Some("Power and battery"),
-        (Lang::De, "schriftgröße") => Some("Text size"),
-        (Lang::De, "zeitzone") => Some("Date and time"),
-        (Lang::Tr, "program kaldır") => Some("Installed apps"),
-        (Lang::Tr, "ekran çözünürlüğü") => Some("Display"),
-        (Lang::Tr, "koyu mod") => Some("Colors"),
-        (Lang::Tr, "duvar kağıdı") => Some("Background"),
-        (Lang::Tr, "ses çıkışı") => Some("Sound"),
-        (Lang::Tr, "kablosuz ağ") => Some("Wi-Fi"),
-        (Lang::Tr, "pil tasarrufu") => Some("Power and battery"),
-        (Lang::Tr, "yazı boyutu") => Some("Text size"),
-        (Lang::Tr, "saat dilimi") => Some("Date and time"),
-        (Lang::He, "הסרת תוכנה") => Some("Installed apps"),
-        (Lang::He, "רזולוציה") => Some("Display"),
-        (Lang::He, "מצב כהה") => Some("Colors"),
-        (Lang::He, "טפט") => Some("Background"),
-        (Lang::He, "פלט שמע") => Some("Sound"),
-        (Lang::He, "רשת אלחוטית") => Some("Wi-Fi"),
-        (Lang::He, "חיסכון בסוללה") => Some("Power and battery"),
-        (Lang::He, "גודל גופן") => Some("Text size"),
-        (Lang::He, "אזור זמן") => Some("Date and time"),
+/// Common Simplified Chinese requests for Windows Settings pages.
+fn local_page(query: &str) -> Option<&'static str> {
+    match query.trim().to_lowercase().as_str() {
+        "卸载软件" => Some("Installed apps"),
+        "分辨率" => Some("Display"),
+        "深色模式" => Some("Colors"),
+        "壁纸" => Some("Background"),
+        "音频输出" => Some("Sound"),
+        "无线网络" => Some("Wi-Fi"),
+        "节电模式" => Some("Power and battery"),
+        "字号" => Some("Text size"),
+        "时区" => Some("Date and time"),
         _ => None,
     }
 }
@@ -321,10 +204,6 @@ fn local_page(lang: Lang, query: &str) -> Option<&'static str> {
 /// The results for `query`, the best first. `files` are paths that already
 /// match, the newest first.
 pub fn rank(apps: &[AppItem], files: &[String], query: &str) -> Vec<Found> {
-    rank_in(apps, files, query, crate::i18n::current())
-}
-
-fn rank_in(apps: &[AppItem], files: &[String], query: &str, lang: Lang) -> Vec<Found> {
     let query = query.trim();
     if query.is_empty() {
         return Vec::new();
@@ -338,7 +217,7 @@ fn rank_in(apps: &[AppItem], files: &[String], query: &str, lang: Lang) -> Vec<F
         let s = app_score(a, query)?;
         Some((s, Found { name: a.name.clone(), detail: k!("App").into(), target: Target::App(a.id.clone()) }))
     });
-    let local = local_page(lang, query);
+    let local = local_page(query);
     let of_pages = PAGES.iter().filter_map(|p| {
         // What it is also called counts a little less than its name.
         // Its name in the language shown, or in English.
@@ -463,7 +342,7 @@ mod tests {
 
     #[test]
     fn windows_tools_are_found_by_name_and_by_what_people_type() {
-        let first = |q: &str| rank_in(&[], &[], q, Lang::En)[0].clone();
+        let first = |q: &str| rank(&[], &[], q)[0].clone();
         for (typed, address) in [
             ("device manager", "devmgmt.msc"),
             ("devmgmt", "devmgmt.msc"),
@@ -483,7 +362,7 @@ mod tests {
         let regedit = AppItem { name: "Registry Editor".into(), id: r"{F38BF404}\regedit.exe".into() };
         let store = AppItem { name: "Photos".into(), id: "Microsoft.Photos_8wek!App".into() };
         let apps = [regedit, store];
-        assert_eq!(rank_in(&apps, &[], "regedit", Lang::En)[0].name, "Registry Editor");
+        assert_eq!(rank(&apps, &[], "regedit")[0].name, "Registry Editor");
         assert_eq!(app_score(&apps[0], "exe"), None, "not by what every program has");
         assert_eq!(app_score(&apps[1], "wek"), None);
     }
@@ -527,96 +406,8 @@ mod tests {
     }
 
     #[test]
-    fn tr_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::Tr)[0].target.clone();
-        assert_eq!(page("program kaldır"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("ekran çözünürlüğü"), Target::Page("ms-settings:display"));
-        assert_eq!(page("saat dilimi"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn he_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::He)[0].target.clone();
-        assert_eq!(page("הסרת תוכנה"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("רזולוציה"), Target::Page("ms-settings:display"));
-        assert_eq!(page("אזור זמן"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn de_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::De)[0].target.clone();
-        assert_eq!(page("programm deinstallieren"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("auflösung"), Target::Page("ms-settings:display"));
-        assert_eq!(page("zeitzone"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn fr_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::Fr)[0].target.clone();
-        assert_eq!(page("désinstaller une application"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("résolution"), Target::Page("ms-settings:display"));
-        assert_eq!(page("fuseau horaire"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn es_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::Es)[0].target.clone();
-        assert_eq!(page("desinstalar programa"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("resolución"), Target::Page("ms-settings:display"));
-        assert_eq!(page("zona horaria"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn ptbr_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::PtBr)[0].target.clone();
-        assert_eq!(page("desinstalar programa"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("resolução"), Target::Page("ms-settings:display"));
-        assert_eq!(page("fuso horário"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn hi_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::Hi)[0].target.clone();
-        assert_eq!(page("ऐप हटाएँ"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("स्क्रीन रिज़ॉल्यूशन"), Target::Page("ms-settings:display"));
-        assert_eq!(page("समय क्षेत्र"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn ja_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::Ja)[0].target.clone();
-        assert_eq!(page("アンインストール"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("解像度"), Target::Page("ms-settings:display"));
-        assert_eq!(page("タイムゾーン"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn ko_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::Ko)[0].target.clone();
-        assert_eq!(page("프로그램 제거"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("해상도"), Target::Page("ms-settings:display"));
-        assert_eq!(page("시간대"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn ru_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::Ru)[0].target.clone();
-        assert_eq!(page("удалить программу"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("разрешение экрана"), Target::Page("ms-settings:display"));
-        assert_eq!(page("часовой пояс"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
-    fn vi_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::Vi)[0].target.clone();
-        assert_eq!(page("gỡ ứng dụng"), Target::Page("ms-settings:appsfeatures"));
-        assert_eq!(page("độ phân giải"), Target::Page("ms-settings:display"));
-        assert_eq!(page("múi giờ"), Target::Page("ms-settings:dateandtime"));
-    }
-
-    #[test]
     fn zhcn_phrases_open_the_expected_settings_pages() {
-        let page = |q| rank_in(&[], &[], q, Lang::ZhCn)[0].target.clone();
+        let page = |q| rank(&[], &[], q)[0].target.clone();
         assert_eq!(page("卸载软件"), Target::Page("ms-settings:appsfeatures"));
         assert_eq!(page("分辨率"), Target::Page("ms-settings:display"));
         assert_eq!(page("时区"), Target::Page("ms-settings:dateandtime"));
@@ -624,13 +415,11 @@ mod tests {
 
     #[test]
     fn an_exact_app_match_stays_ahead_of_a_local_settings_alias() {
-        let r = rank_in(&[app("Koyu Mod")], &[], "  KOYU MOD ", Lang::Tr);
+        let r = rank(&[app("深色模式")], &[], "  深色模式 ");
         assert!(matches!(r[0].target, Target::App(_)));
         assert_eq!(r[1].target, Target::Page("ms-settings:colors"));
-        assert_eq!(r.last().unwrap().target, Target::Web("KOYU MOD".into()));
-        assert_eq!(local_page(Lang::En, "koyu mod"), None);
-        assert_eq!(local_page(Lang::Tr, "koyu"), None);
-        assert_eq!(local_page(Lang::Tr, "SAAT DİLİMİ"), Some("Date and time"));
-        assert_eq!(local_page(Lang::Fr, "fond d'écran"), Some("Background"));
+        assert_eq!(r.last().unwrap().target, Target::Web("深色模式".into()));
+        assert_eq!(local_page("深色"), None);
+        assert_eq!(local_page("时区"), Some("Date and time"));
     }
 }

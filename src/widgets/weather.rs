@@ -182,9 +182,19 @@ fn parse_report(place: Place, v: &Value) -> Option<Report> {
 }
 
 /// The places called `name`; `None` without an answer.
+/// Tries Simplified Chinese first so Chinese city names (e.g. "成都") match,
+/// then falls back to English for Latin/pinyin queries.
 fn search(net: &Net, name: &str, most: usize) -> windows::core::Result<Option<Vec<Hit>>> {
-    let find = format!("https://geocoding-api.open-meteo.com/v1/search?name={}&count={most}&language=en&format=json", url_encode(name));
-    Ok(net.json(&find)?.map(|v| parse_hits(&v)))
+    let encoded = url_encode(name);
+    for lang in ["zh", "en"] {
+        let find = format!("https://geocoding-api.open-meteo.com/v1/search?name={encoded}&count={most}&language={lang}&format=json");
+        let Some(v) = net.json(&find)? else { return Ok(None) };
+        let hits = parse_hits(&v);
+        if !hits.is_empty() {
+            return Ok(Some(hits));
+        }
+    }
+    Ok(Some(Vec::new()))
 }
 
 /// The one place `asked` means: "London", or "London, Ontario, Canada" as

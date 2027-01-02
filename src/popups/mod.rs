@@ -382,24 +382,6 @@ mod tests {
         assert_eq!(PopupKind::Rate.size(), SizeClass::Popup);
     }
 
-    /// Run alone with NP_SHOTS set: it changes the app's language.
-    #[test]
-    #[ignore = "pictures to look at"]
-    fn picture_the_rating_question_in_every_language() {
-        use crate::i18n::{Lang, set};
-        const H: f32 = 64.0;
-        let rows = Lang::ALL.len() as f32 / 2.0;
-        crate::ui::painter::shot::take("popup-rate", 780, (rows * H) as u32, |p| {
-            for (i, lang) in Lang::ALL.into_iter().enumerate() {
-                set(lang);
-                let r = RectF { x: (i % 2) as f32 * 390.0 + 5.0, y: (i / 2) as f32 * H + 2.0, w: 380.0, h: 60.0 };
-                p.round_rect(r, 28.0, Rgba(0, 0, 0, 0xFF));
-                draw(p, r, &PopupKind::Rate);
-            }
-        });
-        set(Lang::En);
-    }
-
     #[test]
     fn expired_popup_advances() {
         let mut q = PopupQueue::default();

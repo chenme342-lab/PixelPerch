@@ -748,13 +748,9 @@ mod tests {
         Span::today(t.today).scaled(scale, t.today)
     }
 
-    /// Its other looks. NP_LANG: in another language.
     #[test]
     #[ignore = "pictures to look at"]
     fn look_screentime() {
-        if let Ok(code) = std::env::var("NP_LANG") {
-            crate::i18n::apply(&code);
-        }
         let look = |name: &str, change: fn(&mut TimePanel)| {
             shot::tab_as(&format!("screentime-{name}"), PanelId::ScreenTime, |p, area, hits| {
                 let mut t = filled(p);

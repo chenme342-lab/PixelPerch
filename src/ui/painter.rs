@@ -33,7 +33,6 @@ use windows::Win32::UI::Shell::SHCreateMemStream;
 use windows::core::{HSTRING, Interface, PCWSTR, Result, w};
 
 use crate::config::{Rgba, Theme};
-use crate::i18n::Lang;
 use crate::layout::RectF;
 use crate::render::sheet::Picture;
 use crate::ui::blends::Blends;
@@ -82,7 +81,7 @@ enum Family {
 /// language): the language's locale picks the glyphs DirectWrite falls back to.
 #[derive(Default)]
 pub struct TextCache {
-    formats: RefCell<HashMap<(u32, u16, Family, Align, bool, Lang, bool), IDWriteTextFormat>>,
+    formats: RefCell<HashMap<(u32, u16, Family, Align, bool, bool), IDWriteTextFormat>>,
     blends: RefCell<Blends>,
 }
 
@@ -255,8 +254,7 @@ impl Painter<'_> {
     /// `rtl` lays the text out right to left (Hebrew); `align` still means
     /// the same side of `r`, so layouts made for English stay as they are.
     fn format(&self, size: f32, weight: u16, fam: Family, align: Align, single: bool, rtl: bool) -> Option<IDWriteTextFormat> {
-        let lang = crate::i18n::current();
-        let key = ((size * 10.0) as u32, weight, fam, align, single, lang, rtl);
+        let key = ((size * 10.0) as u32, weight, fam, align, single, rtl);
         if let Some(f) = self.cache.formats.borrow().get(&key) {
             return Some(f.clone());
         }
@@ -278,7 +276,7 @@ impl Painter<'_> {
                     DWRITE_FONT_STYLE_NORMAL,
                     DWRITE_FONT_STRETCH_NORMAL,
                     size,
-                    &HSTRING::from(lang.locale()),
+                    &HSTRING::from(crate::i18n::LOCALE),
                 )
                 .ok()?;
             // Leading is the right side when the text runs right to left.
@@ -711,7 +709,7 @@ fn turned_glyph(glyph: char) -> char {
 /// HTML's `dir="auto"` decides, so a song title in English stays left to
 /// right. In Hebrew any Hebrew word does it, as in "182 GB פנויים".
 pub(crate) fn right_to_left(s: &str) -> bool {
-    reads_rtl(s, crate::i18n::current() == Lang::He)
+    reads_rtl(s, false)
 }
 
 fn reads_rtl(s: &str, hebrew: bool) -> bool {

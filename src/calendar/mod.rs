@@ -7,6 +7,5 @@ pub mod ics;
 pub mod panel;
 pub mod remind;
 mod repeat;
-mod turkish;
 pub mod words;
 mod zone;

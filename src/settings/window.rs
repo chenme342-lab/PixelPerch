@@ -41,7 +41,7 @@ use crate::calendar::feeds::{self, Check};
 use super::notes::{self, Release};
 use super::notes_view::{self, NotesHit};
 use super::tray::{self, TrayApp, TrayHit};
-use super::model::{Control, Page, Row, cards, chosen_language, languages, needs, pages, slider_toml, slider_value, toggle_panel};
+use super::model::{Control, Page, Row, cards, needs, pages, slider_toml, slider_value, toggle_panel};
 use super::widgets::{self, INSET, Look, Pointer, R_CARD, R_CONTROL, WHITE, faint, ink, lit};
 use crate::backup;
 use crate::config::{self, Config, Rgba, Theme};
@@ -121,7 +121,6 @@ enum Hit {
     Nav(usize),
     Toggle(&'static str, &'static str, bool),
     Choice(&'static str, &'static str, &'static str),
-    Language(&'static str),
     Slider(usize, RectF),
     Panel(&'static str, bool),
     Theme(String),
@@ -731,7 +730,6 @@ impl Win {
                 self.write_all("", &[("panels", &toml_array(&list)), ("panels_version", &config::PANELS_VERSION.to_string())]);
             }
             Hit::Theme(name) => self.write("", "theme", &toml_string(&name)),
-            Hit::Language(code) => self.write("general", "language", &toml_string(code)),
             Hit::Unmute(app) => {
                 let list: Vec<String> = self.view.cfg.notifications.muted_apps.iter().filter(|a| **a != app).cloned().collect();
                 self.write("notifications", "muted_apps", &toml_array(&list));
@@ -916,10 +914,6 @@ impl Win {
     fn write_all(&mut self, table: &str, keys: &[(&str, &str)]) {
         match super::edit::save_keys(table, keys) {
             Ok(c) => {
-                // The words change at once; the island follows when it reads the file.
-                if crate::i18n::apply(&c.general.language) {
-                    self.retitle();
-                }
                 self.view.cfg = c;
                 self.view.unsaved = None;
             }
@@ -1166,7 +1160,6 @@ impl View {
             Control::DataFolder => draw_data(p, &self.ptr, r, hits),
             Control::Backup => draw_backup(p, &self.ptr, r, &backup::state(), hits),
             Control::Updates => draw_updates(p, &self.ptr, r, &crate::update::status(), hits),
-            Control::Language => self.draw_languages(p, r, hits),
             Control::Calendars => {
                 let mut cal = Vec::new();
                 calendars::draw(p, &self.ptr, r, self.provider, &mut cal);
@@ -1245,22 +1238,6 @@ impl View {
                 p.round_rect(card, R_CARD - 1.0, Rgba(0, 0, 0, 0x30));
             }
             hits.push((card, Hit::Theme(name.to_string())));
-        }
-    }
-
-    /// Every language as a chip; "Same as Windows" says which one that is.
-    fn draw_languages(&self, p: &mut Painter, r: RectF, hits: &mut Vec<(RectF, Hit)>) {
-        let in_row = languages_in_row(r.w);
-        // The chips share the card's width.
-        let w = (r.w - 2.0 * INSET - (in_row - 1) as f32 * LANG_GAP) / in_row as f32;
-        let chosen = chosen_language(&self.cfg.general.language);
-        for (i, (code, name)) in languages().into_iter().enumerate() {
-            let x = r.x + INSET + (i % in_row) as f32 * (w + LANG_GAP);
-            let chip = RectF { x, y: r.y + LANG_TOP + (i / in_row) as f32 * LANG_STEP, w, h: LANG_H };
-            let system = code == crate::i18n::SYSTEM;
-            let sub = system.then(|| crate::i18n::windows_lang().native_name());
-            widgets::chip(p, &self.ptr, chip, if system { tr(name) } else { name }, sub, code == chosen);
-            hits.push((chip, Hit::Language(code)));
         }
     }
 
@@ -1419,23 +1396,6 @@ const SWATCH_W: f32 = 104.0;
 const SWATCH_GAP: f32 = 14.0;
 const SWATCH_STEP: f32 = 76.0;
 
-/// Language chips: from the row's top to the first, their least width and
-/// their height, and the step from one line of them to the next.
-const LANG_TOP: f32 = 60.0;
-const LANG_W: f32 = 130.0;
-const LANG_H: f32 = 42.0;
-const LANG_GAP: f32 = 10.0;
-const LANG_STEP: f32 = LANG_H + LANG_GAP;
-
-fn languages_in_row(w: f32) -> usize {
-    ((w - 2.0 * INSET + LANG_GAP) / (LANG_W + LANG_GAP)).max(1.0) as usize
-}
-
-/// The language row's height in a card this wide.
-fn language_height(w: f32) -> f32 {
-    LANG_TOP + languages().len().div_ceil(languages_in_row(w)) as f32 * LANG_STEP - LANG_GAP + 20.0
-}
-
 /// How many fit side by side in a row this wide.
 fn themes_in_row(w: f32) -> usize {
     ((w - 2.0 * INSET + SWATCH_GAP) / (SWATCH_W + SWATCH_GAP)).max(1.0) as usize
@@ -1486,7 +1446,6 @@ fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
             112.0 + rows as f32 * BUTTON_ROW
         }
         Control::Calendars => calendars::height(feeds::feeds().len()),
-        Control::Language => language_height(w),
         _ if r.desc.is_empty() => ROW_H,
         _ => ROW_DESC_H,
     }
@@ -1807,86 +1766,14 @@ mod tests {
         assert!(r.w > W - SIDEBAR_W - 2.0 * PAD - 1.0 && r.h >= ROW_H, "{r:?}");
     }
 
-    /// Run with NP_SHOTS set to look at them.
-    /// Long and non-Latin text in the Settings window. Run alone with NP_SHOTS
-    /// set: it changes the app's language while it draws.
-    #[test]
-    #[ignore]
-    fn picture_settings_languages() {
-        use crate::i18n::{Lang, set};
-        for (lang, name) in [(Lang::Ja, "ja"), (Lang::Hi, "hi"), (Lang::De, "de"), (Lang::Ru, "ru"), (Lang::ZhCn, "zh"), (Lang::Ko, "ko"), (Lang::Es, "es"), (Lang::He, "he")] {
-            set(lang);
-            drawn(&format!("settings-taskbar-{name}"), &view("Taskbar", Pointer::default()));
-        }
-        set(Lang::En);
-    }
-
-    /// Run alone with NP_SHOTS set: it changes the app's language.
-    #[test]
-    #[ignore = "pictures to look at"]
-    fn picture_settings_hebrew() {
-        use crate::i18n::{Lang, set};
-        set(Lang::He);
-        for (theme, light) in [("dark", false), ("light", true)] {
-            widgets::set_light(light);
-            for (title, name) in [("Appearance", "appearance"), ("General", "general")] {
-                let mut v = view(title, Pointer::default());
-                if light {
-                    v.cfg = config::parse("theme = \"light\"").expect("config");
-                }
-                let mut hits = Vec::new();
-                let accent = widgets::window_accent(v.cfg.active_theme().accent);
-                crate::ui::painter::shot::take(&format!("settings-he-{theme}-{name}"), W as u32, H as u32, |p| {
-                    let t = Theme { text: ink(), subtext: faint(0x9E), accent, ..Theme::default() };
-                    let t: &'static Theme = Box::leak(Box::new(t));
-                    p.theme = t;
-                    v.draw(p, true, &mut hits);
-                });
-            }
-        }
-        widgets::set_light(false);
-        set(Lang::En);
-    }
-
-    /// Run alone with NP_SHOTS set: it changes the app's language.
-    #[test]
-    #[ignore = "pictures to look at"]
-    fn picture_whats_new_light_and_hebrew() {
-        use crate::i18n::{Lang, set};
-        for (lang, name) in [(Lang::En, "en"), (Lang::He, "he")] {
-            set(lang);
-            for (theme, light) in [("dark", false), ("light", true)] {
-                widgets::set_light(light);
-                let mut v = view("Data & about", Pointer::default());
-                if light {
-                    v.cfg = config::parse("theme = \"light\"").expect("config");
-                }
-                v.releases = notes::releases();
-                v.notes = Some(0);
-                let mut hits = Vec::new();
-                let accent = widgets::window_accent(v.cfg.active_theme().accent);
-                crate::ui::painter::shot::take(&format!("whats-new-{name}-{theme}"), W as u32, H as u32, |p| {
-                    let t = Theme { text: ink(), subtext: faint(0x9E), accent, ..Theme::default() };
-                    let t: &'static Theme = Box::leak(Box::new(t));
-                    p.theme = t;
-                    v.draw(p, true, &mut hits);
-                });
-            }
-        }
-        widgets::set_light(false);
-        set(Lang::En);
-    }
-
     #[test]
     #[ignore = "pictures to look at"]
     fn picture_settings_about() {
         drawn("settings-about", &view("Data & about", Pointer::default()));
         backup::pretend_chosen(&std::env::temp_dir().join("no-such-folder"));
-        crate::i18n::set(crate::i18n::Lang::De);
         let mut narrow = view("Data & about", Pointer::default());
         narrow.size = (MIN_W, MIN_H - 32.0);
         crate::ui::painter::shot::take("settings-backup-narrow", MIN_W as u32, (MIN_H - 32.0) as u32, |p| narrow.draw(p, true, &mut Vec::new()));
-        crate::i18n::set(crate::i18n::Lang::En);
         backup::forget();
     }
 

@@ -44,18 +44,14 @@ fn pack_changelog() {
     std::fs::write(out.join("changelog.packed"), pack(&text)).expect("the packed notes");
 }
 
-/// Packs the translations with Windows' own compression; src/i18n/pack.rs
-/// unpacks them.
+/// Packs the Simplified Chinese translations with Windows' own compression;
+/// src/i18n/pack.rs unpacks them.
 fn pack_languages() {
     let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("OUT_DIR"));
-    println!("cargo:rerun-if-changed=src/i18n/lang");
-    for file in std::fs::read_dir("src/i18n/lang").expect("the languages") {
-        let file = file.expect("a language").path();
-        println!("cargo:rerun-if-changed={}", file.display());
-        let text = std::fs::read(&file).expect("a language");
-        let name = file.with_extension("packed");
-        std::fs::write(out.join(name.file_name().expect("its name")), pack(&text)).expect("a packed language");
-    }
+    let file = std::path::Path::new("src/i18n/lang/zh-CN.txt");
+    println!("cargo:rerun-if-changed={}", file.display());
+    let text = std::fs::read(file).expect("zh-CN.txt");
+    std::fs::write(out.join("zh-CN.packed"), pack(&text)).expect("zh-CN.packed");
 }
 
 #[link(name = "cabinet", kind = "raw-dylib")]

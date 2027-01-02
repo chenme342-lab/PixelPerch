@@ -144,10 +144,6 @@ pub struct General {
     pub show_tray_icon: bool,
     pub follow: FollowMode,
     pub fixed_monitor: Option<String>,
-    /// The words' language: `system` (Windows' own), or `en`, `pt-BR`,
-    /// `zh-CN`, `zh-TW`, `es`, `fr`, `de`, `hi`, `ja`, `ko`, `ru`, `vi`, `tr`.
-    /// Anything else follows Windows too.
-    pub language: String,
     /// Themes that don't choose an accent of their own use Windows' accent
     /// colour, and follow it when it changes. Off: the usual cyan.
     pub windows_accent: bool,
@@ -157,7 +153,7 @@ pub struct General {
 
 impl Default for General {
     fn default() -> Self {
-        Self { start_with_windows: true, updates: true, show_tray_icon: true, follow: FollowMode::Follow, fixed_monitor: None, language: crate::i18n::SYSTEM.to_string(), windows_accent: false, alt_tab: Opens::Windows }
+        Self { start_with_windows: true, updates: true, show_tray_icon: true, follow: FollowMode::Follow, fixed_monitor: None, windows_accent: false, alt_tab: Opens::Windows }
     }
 }
 
@@ -1408,16 +1404,6 @@ speed = \"quick\"
         assert_eq!(parse("").unwrap().taskbar.tray, BarMonitors::Primary);
         assert_eq!(parse("[taskbar]\ntray = \"all\"\n").unwrap().taskbar.tray, BarMonitors::All);
         assert_eq!(parse("[taskbar]\ntray = \"primary\"\n").unwrap().taskbar.tray, BarMonitors::Primary);
-    }
-
-    #[test]
-    fn the_language_follows_windows_unless_chosen() {
-        assert_eq!(parse("").unwrap().general.language, "system");
-        assert_eq!(parse("[general]\nlanguage = \"pt-BR\"").unwrap().general.language, "pt-BR");
-        // A language we don't have isn't an error: it follows Windows.
-        let odd = parse("[general]\nlanguage = \"tlh\"").expect("unknown language still loads");
-        assert_eq!(crate::i18n::resolve(&odd.general.language, "ja-JP"), crate::i18n::Lang::Ja);
-        assert!(parse("[general]\nlanguage = 3").is_err());
     }
 
     #[test]

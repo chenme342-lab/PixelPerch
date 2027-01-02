@@ -2067,11 +2067,6 @@ impl App {
     }
 
     fn apply_config(&mut self) {
-        // Settings may have switched it already; the words are drawn again below.
-        if crate::i18n::apply(&self.cfg.current.general.language) {
-            // Changed in the file: an open Settings window follows too.
-            crate::settings::window::reread();
-        }
         self.set_island_theme();
         crate::calendar::feeds::set_notes(self.cfg.current.calendar.notes);
         crate::music::session::set_player(&self.cfg.current.music.player);
