@@ -126,7 +126,7 @@ impl Hit {
     }
 }
 
-/// The places in the service's answer, best match first.
+/// The places in Open-Meteo's answer, best match first.
 fn parse_hits(v: &Value) -> Vec<Hit> {
     let hits = v.get("results").and_then(Value::as_array).into_iter().flatten();
     hits.filter_map(|h| {
@@ -134,6 +134,45 @@ fn parse_hits(v: &Value) -> Vec<Hit> {
         Some(Hit { place: parse_place(h)?, county: text("admin2"), region: text("admin1"), country: text("country") })
     })
     .collect()
+}
+
+/// The places in OpenStreetMap Nominatim's `jsonv2` answer (supports Chinese
+/// districts, counties, towns, and landmarks such as "武侯区" or "成都市温江区").
+fn parse_nominatim_hits(v: &Value) -> Vec<Hit> {
+    let items = v.as_array().into_iter().flatten();
+    items
+        .filter_map(|h| {
+            let lat = h.get("lat")?.as_str()?.parse::<f64>().ok()?;
+            let lon = h.get("lon")?.as_str()?.parse::<f64>().ok()?;
+            let addr = h.get("address");
+            let field = |k: &str| addr.and_then(|a| a.get(k)).and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty());
+            let name = h
+                .get("name")
+                .and_then(Value::as_str)
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .or_else(|| field("city_district"))
+                .or_else(|| field("county"))
+                .or_else(|| field("city"))
+                .or_else(|| field("town"))
+                .or_else(|| h.get("display_name").and_then(Value::as_str).and_then(|s| s.split(',').next()).map(str::trim))?
+                .to_string();
+            let code = field("country_code").unwrap_or_default().to_ascii_uppercase();
+            let country = field("country").unwrap_or_default().to_string();
+            let region = field("state").or_else(|| field("province")).or_else(|| field("municipality")).unwrap_or_default().to_string();
+            let mut county = field("city")
+                .or_else(|| field("municipality"))
+                .or_else(|| field("county"))
+                .or_else(|| field("state_district"))
+                .unwrap_or_default()
+                .to_string();
+            if county == name || county == region {
+                county.clear();
+            }
+            let region = if region == name { String::new() } else { region };
+            Some(Hit { place: Place { name, country: code, at: (lat, lon) }, county, region, country })
+        })
+        .collect()
 }
 
 /// What to call each of `hits` so that they can be told apart, starting with
@@ -181,20 +220,36 @@ fn parse_report(place: Place, v: &Value) -> Option<Report> {
     Some(Report { place: place.name, country: place.country, now: num(now, "temperature_2m")?, feels: num(now, "apparent_temperature")?, sky, words, is_day, days })
 }
 
-/// The places called `name`; `None` without an answer.
-/// Tries Simplified Chinese first so Chinese city names (e.g. "成都") match,
-/// then falls back to English for Latin/pinyin queries.
+/// Searches OpenStreetMap Nominatim first (accurate down to Chinese districts
+/// and counties), then falls back to Open-Meteo geocoding (`zh`, then `en`).
+/// Returns `None` only when no service answered.
 fn search(net: &Net, name: &str, most: usize) -> windows::core::Result<Option<Vec<Hit>>> {
     let encoded = url_encode(name);
-    for lang in ["zh", "en"] {
-        let find = format!("https://geocoding-api.open-meteo.com/v1/search?name={encoded}&count={most}&language={lang}&format=json");
-        let Some(v) = net.json(&find)? else { return Ok(None) };
-        let hits = parse_hits(&v);
+    let mut answered = false;
+
+    let nom_url = format!(
+        "https://nominatim.openstreetmap.org/search?q={encoded}&format=jsonv2&addressdetails=1&accept-language=zh-CN&limit={}",
+        most.min(10)
+    );
+    if let Ok(Some(v)) = net.json(&nom_url) {
+        answered = true;
+        let hits = parse_nominatim_hits(&v);
         if !hits.is_empty() {
             return Ok(Some(hits));
         }
     }
-    Ok(Some(Vec::new()))
+
+    for lang in ["zh", "en"] {
+        let find = format!("https://geocoding-api.open-meteo.com/v1/search?name={encoded}&count={most}&language={lang}&format=json");
+        if let Ok(Some(v)) = net.json(&find) {
+            answered = true;
+            let hits = parse_hits(&v);
+            if !hits.is_empty() {
+                return Ok(Some(hits));
+            }
+        }
+    }
+    Ok(answered.then(Vec::new))
 }
 
 /// The one place `asked` means: "London", or "London, Ontario, Canada" as
@@ -218,7 +273,7 @@ fn look_up(asked: &str) -> windows::core::Result<Result<Report, Trouble>> {
     };
     let (lat, lon) = place.at;
     let url = format!(
-        "https://api.open-meteo.com/v1/forecast?latitude={lat:.2}&longitude={lon:.2}\
+        "https://api.open-meteo.com/v1/forecast?latitude={lat:.4}&longitude={lon:.4}\
          &current=temperature_2m,apparent_temperature,weather_code,is_day\
          &daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days={}",
         DAYS + 1
@@ -310,6 +365,45 @@ mod tests {
         assert!(hits[1].is_in("ontario") && hits[1].is_in(" CA") && !hits[0].is_in("Ontario"));
         // Known by its name only.
         assert_eq!(labels("Atlantis", &[hit("", "", "", "")]), ["Atlantis"]);
+    }
+
+    #[test]
+    fn parses_nominatim_chinese_districts_with_full_hierarchy() {
+        let raw = serde_json::json!([
+            {
+                "name": "武侯区",
+                "lat": "30.6320575",
+                "lon": "103.9965118",
+                "display_name": "武侯区, 成都市, 四川省, 中国",
+                "address": {
+                    "city_district": "武侯区",
+                    "city": "成都市",
+                    "state": "四川省",
+                    "country": "中国",
+                    "country_code": "cn"
+                }
+            },
+            {
+                "name": "朝阳区",
+                "lat": "39.9219",
+                "lon": "116.4436",
+                "display_name": "朝阳区, 北京市, 中国",
+                "address": {
+                    "city_district": "朝阳区",
+                    "state": "北京市",
+                    "country": "中国",
+                    "country_code": "cn"
+                }
+            }
+        ]);
+        let hits = parse_nominatim_hits(&raw);
+        assert_eq!(hits.len(), 2);
+        assert_eq!(hits[0].place.name, "武侯区");
+        assert_eq!(hits[0].place.country, "CN");
+        assert_eq!((hits[0].county.as_str(), hits[0].region.as_str(), hits[0].country.as_str()), ("成都市", "四川省", "中国"));
+        assert!((hits[0].place.at.0 - 30.6320575).abs() < 1e-6);
+        assert_eq!(hits[1].place.name, "朝阳区");
+        assert_eq!((hits[1].county.as_str(), hits[1].region.as_str()), ("", "北京市"));
     }
 
     #[test]
