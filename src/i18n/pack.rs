@@ -35,9 +35,9 @@ mod tests {
 
     #[test]
     fn a_language_comes_out_as_it_went_in() {
-        let packed = include_bytes!(concat!(env!("OUT_DIR"), "/de.packed"));
-        assert_eq!(unpack(packed).as_deref(), Some(include_bytes!("lang/de.txt").as_slice()));
-        assert!(packed.len() * 2 < include_bytes!("lang/de.txt").len());
+        let packed = include_bytes!(concat!(env!("OUT_DIR"), "/zh-CN.packed"));
+        assert_eq!(unpack(packed).as_deref(), Some(include_bytes!("lang/zh-CN.txt").as_slice()));
+        assert!(packed.len() * 2 < include_bytes!("lang/zh-CN.txt").len());
         assert_eq!(unpack(b"not packed at all"), None);
     }
 }
