@@ -441,7 +441,7 @@ mod tests {
         // Written by hand so that the key can't be changed in its place.
         for by_hand in ["screentime = { keep = \"3 months\" }", "screentime.keep = \"3 months\"", "\u{feff}[screentime]\nkeep = \"3 months\"", ""] {
             // A text that looks like it, too.
-            let whole = format!("{by_hand}\n[general]\nlanguage = \"de\"\nfixed_monitor = '''\n[screentime]\nkeep = \"3 months\"\n'''\n[island]\nhover_delay_ms = 400\n");
+            let whole = format!("{by_hand}\n[general]\nfixed_monitor = '''\n[screentime]\nkeep = \"3 months\"\n'''\n[island]\nhover_delay_ms = 400\n");
             let mut want = crate::config::parse(&whole).unwrap();
             want.screentime.keep = crate::config::KeepTime::OneYear;
             let (done, text) = restored(&whole, year);
