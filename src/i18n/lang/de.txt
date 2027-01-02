@@ -27,7 +27,6 @@ Alt+`	Alt+`
 Alt+Space	Alt+Leertaste
 Always	Immer
 Animation speed	Animationstempo
-Anime	Anime
 App	App
 Appearance	Darstellung
 Apps listed in the Task Manager tab	Apps im Tab „Task-Manager“
@@ -86,7 +85,6 @@ Changing…	Wird geändert…
 Check for updates	Nach Updates suchen
 Checking the link…	Link wird geprüft…
 Choose files	Dateien auswählen
-City	Stadt
 Clear	Löschen
 Clear all	Alle löschen
 Clear all?	Alle löschen?
@@ -126,9 +124,6 @@ Copy the ICS link, then press Paste link.	Kopieren Sie den ICS-Link und klicken 
 Copy the link, then press Paste link.	Kopieren Sie den Link und klicken Sie dann auf „Link einfügen“.
 Copy “Secret address in iCal format”, then press Paste link.	Kopieren Sie „Privatadresse im iCal-Format“ und klicken Sie dann auf „Link einfügen“.
 Couldn't be opened	Konnte nicht geöffnet werden
-Couldn't keep a copy of your own wallpaper, so nothing was changed	Ihr Hintergrund konnte nicht gesichert werden, daher wurde nichts geändert
-Couldn't save the picture	Bild konnte nicht gespeichert werden
-Couldn't save the picture: {}	Bild konnte nicht gespeichert werden: {}
 Counts an app's new notifications on its icon	Zeigt die Anzahl neuer Benachrichtigungen auf dem App-Symbol
 Ctrl+Print Screen	Strg+Druck
 Ctrl+Shift+S	Strg+Umschalt+S
@@ -188,8 +183,6 @@ Gap from edge	Abstand zum Rand
 Gap from top	Abstand oben
 General	Allgemein
 Get LibreOffice	LibreOffice herunterladen
-Getting today's pictures…	Bilder von heute werden geladen…
-Ghibli	Ghibli
 GitHub couldn't be asked	GitHub ist nicht erreichbar
 Glass	Glas
 Google Calendar, Outlook or Todoist, by their secret link	Google Kalender, Outlook oder Todoist über ihren geheimen Link
@@ -273,7 +266,6 @@ Microphone is muted	Mikrofon stummgeschaltet
 Microphone mute	Mikrofon stumm
 Microphone on the dock	Mikrofon im Dock
 Middle-click closes an app	Mittelklick schließt eine App
-Minimal	Minimal
 Mirror Windows notifications in the island	Windows-Benachrichtigungen in der Insel spiegeln
 Mobile hotspot	Mobiler Hotspot
 Mobile hotspot isn't available on this connection	Mobiler Hotspot ist bei dieser Verbindung nicht verfügbar
@@ -294,7 +286,6 @@ Muted apps	Stummgeschaltete Apps
 NET	NETZ
 NPU	NPU
 Narrator	Sprachausgabe
-Nature	Natur
 Nearby sharing	Umgebungsfreigabe
 Needs Office or LibreOffice (free)	Erfordert Office oder LibreOffice (kostenlos)
 Needs a password: opening Windows' Wi-Fi list	Kennwort nötig: WLAN-Liste von Windows wird geöffnet
@@ -386,7 +377,6 @@ Paste on click	Beim Klicken einfügen
 Pause notch	Notch pausieren
 Paused	Pausiert
 Permission wasn't given	Keine Erlaubnis erteilt
-Photos	Fotos
 Pick an area or a window, from any app	Bereich oder Fenster wählen, aus jeder App
 Pin to taskbar	An Taskleiste anheften
 Pinned items are always kept	Angeheftete Elemente bleiben immer erhalten
@@ -506,7 +496,6 @@ Some files are still in use: {}	Einige Dateien werden noch verwendet: {}
 Sound	Sound
 Sound devices	Audiogeräte
 Sound output	Audioausgabe
-Space	Weltraum
 Space between an island dock and the screen edge	Abstand zwischen Insel-Dock und Bildschirmrand
 Speakers	Lautsprecher
 Start	Start
@@ -548,7 +537,6 @@ The dock sits in the middle of this edge	Das Dock sitzt mittig an diesem Rand
 The last ones show here	Hier erscheinen Ihre letzten Screenshots
 The link didn't answer: check the internet connection, or copy it again.	Der Link antwortet nicht: Prüfen Sie die Internetverbindung oder kopieren Sie ihn erneut.
 The notch already shows the time when nothing is playing	Die Notch zeigt bereits die Uhrzeit, wenn nichts läuft
-The picture service didn't answer	Der Bilderdienst antwortet nicht
 The shelf is full	Die Ablage ist voll
 The update couldn't be put in place. Nothing has changed.	Das Update konnte nicht eingespielt werden. Es hat sich nichts geändert.
 The update is being fetched again	Das Update wird erneut geladen
@@ -562,7 +550,6 @@ Then go to another folder or app and drag them out again	Dann in einen anderen O
 There is no room for the pictures	Kein Platz für die Bilder
 There is no room to work in	Temporärer Ordner konnte nicht erstellt werden
 There is no update	Kein Update vorhanden
-There is no wallpaper of your own to go back to	Kein eigener Hintergrund zum Wiederherstellen
 These never pop up	Für diese Apps erscheinen keine Pop-ups in der Insel
 Thin line	Dünne Linie
 Thin line thickness	Dicke der Linie
@@ -580,7 +567,6 @@ To drag out again anywhere	Zum späteren Herausziehen an beliebiger Stelle
 To {}  ·  {}%	In {}  ·  {} %
 Today	Heute
 Today {} to {}	Heute {} bis {}
-Today's	Von heute
 Tomorrow	Morgen
 Tools	Tools
 Top	Oben
@@ -646,7 +632,6 @@ Windows couldn't switch the display mode	Windows konnte den Anzeigemodus nicht w
 Windows didn't allow it just now	Windows hat es gerade nicht zugelassen
 Windows didn't change the mobile hotspot	Windows hat den mobilen Hotspot nicht geändert
 Windows didn't take the certificate	Windows hat das Zertifikat nicht angenommen
-Windows didn't take the picture	Windows hat das Bild nicht angenommen
 Windows didn't turn {} on	Windows hat {} nicht eingeschaltet
 Windows features	Windows-Features
 Windows has no support for this file's format	Windows unterstützt das Format dieser Datei nicht
@@ -669,7 +654,6 @@ You're all caught up	Alles erledigt
 Your calendars	Ihre Kalender
 Your info	Ihre Infos
 Your {} minute timer	Ihr {}-Minuten-Timer
-Yours	Eigener
 admin	Admin
 min	Min.
 not on this PC yet	noch nicht auf diesem PC
@@ -852,3 +836,14 @@ Open apps	Geöffnete Apps
 Paste name	Namen einfügen
 The clipboard has no app name.	Die Zwischenablage enthält keinen App-Namen.
 These apps never hide the island	Diese Apps blenden die Insel nie aus
+Default	Standard
+Loading Wallpaper Engine…	Wallpaper Engine wird geladen…
+No wallpapers in this category	Keine Hintergrundbilder in dieser Kategorie
+Scene	Szene
+That wallpaper is no longer on disk	Dieses Hintergrundbild existiert nicht mehr
+Video	Video
+Wallpaper Engine didn't answer	Wallpaper Engine hat nicht geantwortet
+Wallpaper Engine didn't take the wallpaper	Wallpaper Engine konnte das Bild nicht laden
+Wallpaper Engine was not found on this PC	Wallpaper Engine wurde auf diesem PC nicht gefunden
+Web	Web
+Workshop	Workshop

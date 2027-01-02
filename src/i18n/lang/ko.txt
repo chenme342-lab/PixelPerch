@@ -27,7 +27,6 @@ Alt+`	Alt+`
 Alt+Space	Alt+Space
 Always	항상
 Animation speed	애니메이션 속도
-Anime	애니
 App	앱
 Appearance	외관
 Apps listed in the Task Manager tab	작업 관리자 탭에 표시되는 앱
@@ -86,7 +85,6 @@ Changing…	변경 중…
 Check for updates	업데이트 확인
 Checking the link…	링크 확인 중…
 Choose files	파일 선택
-City	도시
 Clear	지우기
 Clear all	모두 지우기
 Clear all?	모두 지울까요?
@@ -126,9 +124,6 @@ Copy the ICS link, then press Paste link.	ICS 링크를 복사한 다음 링크 
 Copy the link, then press Paste link.	링크를 복사한 다음 링크 붙여넣기를 누르세요.
 Copy “Secret address in iCal format”, then press Paste link.	“iCal 형식의 비공개 주소”를 복사한 다음 링크 붙여넣기를 누르세요.
 Couldn't be opened	열 수 없음
-Couldn't keep a copy of your own wallpaper, so nothing was changed	현재 배경 화면의 사본을 보관할 수 없어 아무것도 변경하지 않았습니다
-Couldn't save the picture	사진을 저장할 수 없습니다
-Couldn't save the picture: {}	사진을 저장할 수 없습니다: {}
 Counts an app's new notifications on its icon	앱 아이콘에 새 알림 수를 표시합니다
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
@@ -188,8 +183,6 @@ Gap from edge	가장자리와의 간격
 Gap from top	위쪽과의 간격
 General	일반
 Get LibreOffice	LibreOffice 받기
-Getting today's pictures…	오늘의 사진 가져오는 중…
-Ghibli	Ghibli
 GitHub couldn't be asked	GitHub에 확인할 수 없습니다
 Glass	유리
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook, Todoist의 비공개 링크로
@@ -273,7 +266,6 @@ Microphone is muted	마이크 음소거됨
 Microphone mute	마이크 음소거
 Microphone on the dock	독에 마이크 표시
 Middle-click closes an app	가운데 클릭으로 앱 닫기
-Minimal	미니멀
 Mirror Windows notifications in the island	아일랜드에 Windows 알림 표시
 Mobile hotspot	모바일 핫스팟
 Mobile hotspot isn't available on this connection	이 연결에서는 모바일 핫스팟을 사용할 수 없습니다
@@ -294,7 +286,6 @@ Muted apps	음소거된 앱
 NET	네트워크
 NPU	NPU
 Narrator	내레이터
-Nature	자연
 Nearby sharing	근거리 공유
 Needs Office or LibreOffice (free)	Office 또는 LibreOffice(무료) 필요
 Needs a password: opening Windows' Wi-Fi list	암호가 필요합니다: Windows Wi-Fi 목록을 엽니다
@@ -386,7 +377,6 @@ Paste on click	클릭하면 붙여넣기
 Pause notch	노치 일시 중지
 Paused	일시 중지됨
 Permission wasn't given	권한이 부여되지 않았습니다
-Photos	사진
 Pick an area or a window, from any app	어느 앱에서나 영역이나 창을 선택
 Pin to taskbar	작업 표시줄에 고정
 Pinned items are always kept	고정된 항목은 항상 보관됩니다
@@ -506,7 +496,6 @@ Some files are still in use: {}	일부 파일이 아직 사용 중입니다: {}
 Sound	소리
 Sound devices	사운드 장치
 Sound output	소리 출력
-Space	우주
 Space between an island dock and the screen edge	아일랜드형 독과 화면 가장자리 사이의 간격
 Speakers	스피커
 Start	시작
@@ -548,7 +537,6 @@ The dock sits in the middle of this edge	독이 이 가장자리의 가운데에
 The last ones show here	최근 스크린샷이 여기에 표시됩니다
 The link didn't answer: check the internet connection, or copy it again.	링크가 응답하지 않습니다: 인터넷 연결을 확인하거나 다시 복사하세요.
 The notch already shows the time when nothing is playing	재생 중인 항목이 없으면 노치에 이미 시간이 표시됩니다
-The picture service didn't answer	사진 서비스가 응답하지 않습니다
 The shelf is full	선반이 가득 찼습니다
 The update couldn't be put in place. Nothing has changed.	업데이트를 적용할 수 없습니다. 변경된 내용은 없습니다.
 The update is being fetched again	업데이트를 다시 받는 중입니다
@@ -562,7 +550,6 @@ Then go to another folder or app and drag them out again	그런 다음 다른 �
 There is no room for the pictures	사진을 저장할 공간이 없습니다
 There is no room to work in	임시 폴더를 만들 수 없습니다
 There is no update	업데이트가 없습니다
-There is no wallpaper of your own to go back to	되돌릴 기존 배경 화면이 없습니다
 These never pop up	이 앱의 알림은 아일랜드에 팝업으로 표시되지 않습니다
 Thin line	얇은 선
 Thin line thickness	얇은 선 두께
@@ -580,7 +567,6 @@ To drag out again anywhere	어디로든 다시 끌어 놓을 수 있습니다
 To {}  ·  {}%	{}(으)로  ·  {}%
 Today	오늘
 Today {} to {}	오늘 {}~{}
-Today's	오늘
 Tomorrow	내일
 Tools	도구
 Top	위쪽
@@ -646,7 +632,6 @@ Windows couldn't switch the display mode	Windows에서 디스플레이 모드를
 Windows didn't allow it just now	Windows에서 방금 허용하지 않았습니다
 Windows didn't change the mobile hotspot	Windows에서 모바일 핫스팟을 변경하지 않았습니다
 Windows didn't take the certificate	Windows에서 인증서를 받아들이지 않았습니다
-Windows didn't take the picture	Windows에서 사진을 적용하지 않았습니다
 Windows didn't turn {} on	Windows에서 {}을(를) 켜지 않았습니다
 Windows features	Windows 기능
 Windows has no support for this file's format	Windows에서 이 파일 형식을 지원하지 않습니다
@@ -669,7 +654,6 @@ You're all caught up	모두 확인했습니다
 Your calendars	내 캘린더
 Your info	사용자 정보
 Your {} minute timer	{}분 타이머
-Yours	내 배경
 admin	관리자
 min	분
 not on this PC yet	아직 이 PC에 없음
@@ -852,3 +836,14 @@ Open apps	열려 있는 앱
 Paste name	이름 붙여넣기
 The clipboard has no app name.	클립보드에 앱 이름이 없습니다.
 These apps never hide the island	이 앱들은 아일랜드를 숨기지 않습니다
+Default	기본
+Loading Wallpaper Engine…	Wallpaper Engine 불러오는 중…
+No wallpapers in this category	이 카테고리에 배경화면이 없습니다
+Scene	장면
+That wallpaper is no longer on disk	해당 배경화면이 디스크에 더 이상 없습니다
+Video	동영상
+Wallpaper Engine didn't answer	Wallpaper Engine이 응답하지 않습니다
+Wallpaper Engine didn't take the wallpaper	Wallpaper Engine이 배경화면을 적용하지 못했습니다
+Wallpaper Engine was not found on this PC	이 PC에서 Wallpaper Engine을 찾을 수 없습니다
+Web	웹
+Workshop	창작마당

@@ -27,7 +27,6 @@ Alt+`	Alt+`
 Alt+Space	Alt+Space
 Always	始終
 Animation speed	動畫速度
-Anime	動漫
 App	應用程式
 Appearance	外觀
 Apps listed in the Task Manager tab	工作管理員索引標籤中顯示的應用程式數
@@ -86,7 +85,6 @@ Changing…	正在更改…
 Check for updates	檢查更新
 Checking the link…	正在檢查連結…
 Choose files	選擇檔案
-City	城市
 Clear	清除
 Clear all	全部清除
 Clear all?	全部清除？
@@ -126,9 +124,6 @@ Copy the ICS link, then press Paste link.	複製 ICS 連結，然後按“貼上
 Copy the link, then press Paste link.	複製連結，然後按“貼上連結”。
 Copy “Secret address in iCal format”, then press Paste link.	複製“iCal 格式的私密地址”，然後按“貼上連結”。
 Couldn't be opened	無法開啟
-Couldn't keep a copy of your own wallpaper, so nothing was changed	無法保留你自己的桌布副本，因此未做任何更改
-Couldn't save the picture	無法儲存圖片
-Couldn't save the picture: {}	無法儲存圖片：{}
 Counts an app's new notifications on its icon	在應用程式圖示上顯示新通知數
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
@@ -188,8 +183,6 @@ Gap from edge	與邊緣的間距
 Gap from top	與頂部的間距
 General	一般
 Get LibreOffice	取得 LibreOffice
-Getting today's pictures…	正在取得今日圖片…
-Ghibli	吉卜力
 GitHub couldn't be asked	無法連線到 GitHub
 Glass	玻璃
 Google Calendar, Outlook or Todoist, by their secret link	透過私密連結新增 Google 日曆、Outlook 或 Todoist
@@ -273,7 +266,6 @@ Microphone is muted	麥克風已靜音
 Microphone mute	麥克風靜音
 Microphone on the dock	工作列上的麥克風
 Middle-click closes an app	按滑鼠中鍵關閉應用程式
-Minimal	極簡
 Mirror Windows notifications in the island	在靈動島中同步顯示 Windows 通知
 Mobile hotspot	行動熱點
 Mobile hotspot isn't available on this connection	此連線無法使用行動熱點
@@ -294,7 +286,6 @@ Muted apps	已靜音的應用程式
 NET	網路
 NPU	NPU
 Narrator	朗讀程式
-Nature	自然
 Nearby sharing	鄰近分享
 Needs Office or LibreOffice (free)	需要 Office 或 LibreOffice（免費）
 Needs a password: opening Windows' Wi-Fi list	需要密碼：正在開啟 Windows 的 Wi-Fi 清單
@@ -386,7 +377,6 @@ Paste on click	按一下即貼上
 Pause notch	暫停瀏海
 Paused	已暫停
 Permission wasn't given	未取得權限
-Photos	照片
 Pick an area or a window, from any app	在任何應用程式中選擇區域或視窗
 Pin to taskbar	固定到工作列
 Pinned items are always kept	已固定的項目始終保留
@@ -506,7 +496,6 @@ Some files are still in use: {}	部分檔案仍在使用中：{}
 Sound	聲音
 Sound devices	聲音裝置
 Sound output	聲音輸出
-Space	太空
 Space between an island dock and the screen edge	靈動島樣式工作列與螢幕邊緣的間距
 Speakers	喇叭
 Start	開始
@@ -548,7 +537,6 @@ The dock sits in the middle of this edge	工作列位於此邊緣的中間
 The last ones show here	最近的截圖會顯示在這裡
 The link didn't answer: check the internet connection, or copy it again.	連結沒有回應：請檢查網路連線，或重新複製。
 The notch already shows the time when nothing is playing	未播放時，瀏海已會顯示時間
-The picture service didn't answer	圖片服務沒有回應
 The shelf is full	檔案架已滿
 The update couldn't be put in place. Nothing has changed.	無法套用更新。未做任何更改。
 The update is being fetched again	正在重新下載更新
@@ -562,7 +550,6 @@ Then go to another folder or app and drag them out again	然後切換到其他�
 There is no room for the pictures	沒有空間存放圖片
 There is no room to work in	無法建立臨時資料夾
 There is no update	沒有可用更新
-There is no wallpaper of your own to go back to	沒有可還原的你自己的桌布
 These never pop up	這些應用程式的通知不會從靈動島跳出
 Thin line	細線
 Thin line thickness	細線粗細
@@ -580,7 +567,6 @@ To drag out again anywhere	可隨時拖出到任意位置
 To {}  ·  {}%	轉換為 {}  ·  {}%
 Today	今天
 Today {} to {}	今天 {} 至 {}
-Today's	今日
 Tomorrow	明天
 Tools	工具
 Top	頂部
@@ -646,7 +632,6 @@ Windows couldn't switch the display mode	Windows 無法切換顯示模式
 Windows didn't allow it just now	Windows 剛剛未允許此操作
 Windows didn't change the mobile hotspot	Windows 未更改行動熱點
 Windows didn't take the certificate	Windows 未接受該憑證
-Windows didn't take the picture	Windows 未接受該圖片
 Windows didn't turn {} on	Windows 未能開啟 {}
 Windows features	Windows 功能
 Windows has no support for this file's format	Windows 不支援此檔案的格式
@@ -669,7 +654,6 @@ You're all caught up	已全部檢視
 Your calendars	你的行事曆
 Your info	帳戶資訊
 Your {} minute timer	你的 {} 分鐘計時器
-Yours	你的
 admin	系統管理員
 min	分鐘
 not on this PC yet	尚未下載到此電腦
@@ -852,3 +836,14 @@ Open apps	目前開啟的應用程式
 Paste name	貼上名稱
 The clipboard has no app name.	剪貼簿中沒有應用程式名稱。
 These apps never hide the island	這些應用程式不會觸發全螢幕隱藏
+Default	預設桌布
+Loading Wallpaper Engine…	正在載入 Wallpaper Engine…
+No wallpapers in this category	此分類尚無桌布
+Scene	場景
+That wallpaper is no longer on disk	該桌布檔案已不存在
+Video	影片
+Wallpaper Engine didn't answer	Wallpaper Engine 沒有回應
+Wallpaper Engine didn't take the wallpaper	Wallpaper Engine 切換桌布失敗
+Wallpaper Engine was not found on this PC	在本機找不到 Wallpaper Engine
+Web	網頁
+Workshop	工作坊

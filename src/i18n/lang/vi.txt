@@ -26,7 +26,6 @@ Alt+`	Alt+`
 Alt+Space	Alt+Space
 Always	Luôn luôn
 Animation speed	Tốc độ hoạt ảnh
-Anime	Anime
 App	Ứng dụng
 Appearance	Giao diện
 Apps listed in the Task Manager tab	Ứng dụng hiển thị trong tab Trình quản lý tác vụ
@@ -85,7 +84,6 @@ Changing…	Đang đổi…
 Check for updates	Kiểm tra cập nhật
 Checking the link…	Đang kiểm tra liên kết…
 Choose files	Chọn tệp
-City	Thành phố
 Clear	Xóa
 Clear all	Xóa tất cả
 Clear all?	Xóa tất cả?
@@ -126,9 +124,6 @@ Copy the ICS link, then press Paste link.	Sao chép liên kết ICS, rồi nhấ
 Copy the link, then press Paste link.	Sao chép liên kết, rồi nhấn Dán liên kết.
 Copy “Secret address in iCal format”, then press Paste link.	Sao chép “Địa chỉ bí mật ở định dạng iCal” (“Secret address in iCal format”), rồi nhấn Dán liên kết.
 Couldn't be opened	Không thể mở
-Couldn't keep a copy of your own wallpaper, so nothing was changed	Không thể lưu bản sao hình nền của bạn nên chưa có gì thay đổi
-Couldn't save the picture	Không thể lưu ảnh
-Couldn't save the picture: {}	Không thể lưu ảnh: {}
 Counts an app's new notifications on its icon	Hiện số thông báo mới của ứng dụng trên biểu tượng của nó
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
@@ -189,8 +184,6 @@ Gap from edge	Khoảng cách từ cạnh
 Gap from top	Khoảng cách từ trên
 General	Chung
 Get LibreOffice	Tải LibreOffice
-Getting today's pictures…	Đang lấy ảnh hôm nay…
-Ghibli	Ghibli
 GitHub couldn't be asked	Không thể kết nối với GitHub
 Glass	Kính
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook hoặc Todoist, qua liên kết bí mật của chúng
@@ -275,7 +268,6 @@ Microphone is muted	Micrô đang tắt tiếng
 Microphone mute	Tắt tiếng micrô
 Microphone on the dock	Micrô trên dock
 Middle-click closes an app	Nhấp chuột giữa để đóng ứng dụng
-Minimal	Tối giản
 Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island
 Mobile hotspot	Điểm phát sóng di động
 Mobile hotspot isn't available on this connection	Điểm phát sóng di động không khả dụng trên kết nối này
@@ -296,7 +288,6 @@ Muted apps	Ứng dụng bị tắt tiếng
 NET	MẠNG
 NPU	NPU
 Narrator	Trình tường thuật
-Nature	Thiên nhiên
 Nearby sharing	Chia sẻ lân cận
 Needs Office or LibreOffice (free)	Cần Office hoặc LibreOffice (miễn phí)
 Needs a password: opening Windows' Wi-Fi list	Cần mật khẩu: đang mở danh sách Wi-Fi của Windows
@@ -389,7 +380,6 @@ Paste on click	Dán khi nhấp
 Pause notch	Tạm dừng notch
 Paused	Đã tạm dừng
 Permission wasn't given	Chưa được cấp quyền
-Photos	Ảnh
 Pick an area or a window, from any app	Chọn một vùng hoặc cửa sổ, từ bất kỳ ứng dụng nào
 Pin to taskbar	Ghim vào thanh tác vụ
 Pinned items are always kept	Các mục đã ghim luôn được giữ lại
@@ -475,7 +465,6 @@ Some files are still in use: {}	Một số tệp vẫn đang được sử dụn
 Sound	Âm thanh
 Sound devices	Thiết bị âm thanh
 Sound output	Đầu ra âm thanh
-Space	Vũ trụ
 Space between an island dock and the screen edge	Khoảng cách giữa dock dạng island và cạnh màn hình
 Speakers	Loa
 Start	Bắt đầu
@@ -521,7 +510,6 @@ The dock sits in the middle of this edge	Dock nằm ở giữa cạnh này
 The last ones show here	Ảnh chụp màn hình gần đây sẽ hiện ở đây
 The link didn't answer: check the internet connection, or copy it again.	Liên kết không phản hồi: hãy kiểm tra kết nối internet, hoặc sao chép lại.
 The notch already shows the time when nothing is playing	Notch đã hiện giờ khi không phát gì
-The picture service didn't answer	Dịch vụ ảnh không phản hồi
 The shelf is full	Ngăn tệp đã đầy
 The update couldn't be put in place. Nothing has changed.	Không thể áp dụng bản cập nhật. Không có gì thay đổi.
 The update is being fetched again	Bản cập nhật đang được tải lại
@@ -534,7 +522,6 @@ Then go to another folder or app and drag them out again	Sau đó chuyển sang 
 There is no room for the pictures	Không đủ chỗ cho các ảnh
 There is no room to work in	Không thể tạo thư mục tạm
 There is no update	Không có bản cập nhật
-There is no wallpaper of your own to go back to	Không có hình nền riêng của bạn để quay lại
 These never pop up	Những mục này không bao giờ hiện lên
 Thin line	Đường mỏng
 Thin line thickness	Độ dày đường mỏng
@@ -553,7 +540,6 @@ To drag out again anywhere	Để kéo ra lại ở bất cứ đâu
 To {}  ·  {}%	Đến {}  ·  {}%
 Today	Hôm nay
 Today {} to {}	Hôm nay {} đến {}
-Today's	Của hôm nay
 Tomorrow	Ngày mai
 Tools	Công cụ
 Top	Trên
@@ -620,7 +606,6 @@ Windows couldn't switch the display mode	Windows không thể chuyển chế đ�
 Windows didn't allow it just now	Windows vừa không cho phép điều đó
 Windows didn't change the mobile hotspot	Windows không thay đổi điểm phát sóng di động
 Windows didn't take the certificate	Windows không chấp nhận chứng chỉ
-Windows didn't take the picture	Windows không nhận ảnh
 Windows didn't turn {} on	Windows không bật {}
 Windows features	Tính năng Windows
 Windows go under the dock	Cửa sổ nằm dưới dock
@@ -646,7 +631,6 @@ You're all caught up	Bạn đã xem hết rồi
 Your calendars	Lịch của bạn
 Your info	Thông tin của bạn
 Your {} minute timer	Hẹn giờ {} phút của bạn
-Yours	Của bạn
 admin	quản trị
 min	phút
 not on this PC yet	chưa có trên máy này
@@ -852,3 +836,14 @@ Open apps	Ứng dụng đang mở
 Paste name	Dán tên
 The clipboard has no app name.	Bộ nhớ tạm không có tên ứng dụng.
 These apps never hide the island	Các ứng dụng này không bao giờ ẩn đảo
+Default	Mặc định
+Loading Wallpaper Engine…	Đang tải Wallpaper Engine…
+No wallpapers in this category	Không có hình nền trong mục này
+Scene	Cảnh
+That wallpaper is no longer on disk	Hình nền đó không còn trên ổ đĩa
+Video	Video
+Wallpaper Engine didn't answer	Wallpaper Engine không phản hồi
+Wallpaper Engine didn't take the wallpaper	Wallpaper Engine không thể đặt hình nền
+Wallpaper Engine was not found on this PC	Không tìm thấy Wallpaper Engine trên máy tính này
+Web	Web
+Workshop	Workshop

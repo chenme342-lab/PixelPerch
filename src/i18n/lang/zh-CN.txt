@@ -27,7 +27,6 @@ Alt+`	Alt+`
 Alt+Space	Alt+Space
 Always	始终
 Animation speed	动画速度
-Anime	动漫
 App	应用
 Appearance	外观
 Apps listed in the Task Manager tab	任务管理器标签页中显示的应用数
@@ -86,7 +85,6 @@ Changing…	正在更改…
 Check for updates	检查更新
 Checking the link…	正在检查链接…
 Choose files	选择文件
-City	城市
 Clear	清除
 Clear all	全部清除
 Clear all?	全部清除？
@@ -126,9 +124,6 @@ Copy the ICS link, then press Paste link.	复制 ICS 链接，然后按“粘贴
 Copy the link, then press Paste link.	复制链接，然后按“粘贴链接”。
 Copy “Secret address in iCal format”, then press Paste link.	复制“iCal 格式的私密地址”，然后按“粘贴链接”。
 Couldn't be opened	无法打开
-Couldn't keep a copy of your own wallpaper, so nothing was changed	无法保留你自己的壁纸副本，因此未做任何更改
-Couldn't save the picture	无法保存图片
-Couldn't save the picture: {}	无法保存图片：{}
 Counts an app's new notifications on its icon	在应用图标上显示新通知数
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
@@ -188,8 +183,6 @@ Gap from edge	与边缘的间距
 Gap from top	与顶部的间距
 General	常规
 Get LibreOffice	获取 LibreOffice
-Getting today's pictures…	正在获取今日图片…
-Ghibli	吉卜力
 GitHub couldn't be asked	无法连接 GitHub
 Glass	玻璃
 Google Calendar, Outlook or Todoist, by their secret link	通过私密链接添加 Google 日历、Outlook 或 Todoist
@@ -273,7 +266,6 @@ Microphone is muted	麦克风已静音
 Microphone mute	麦克风静音
 Microphone on the dock	程序坞上的麦克风
 Middle-click closes an app	中键点击关闭应用
-Minimal	极简
 Mirror Windows notifications in the island	在灵动岛中同步显示 Windows 通知
 Mobile hotspot	移动热点
 Mobile hotspot isn't available on this connection	此连接无法使用移动热点
@@ -294,7 +286,6 @@ Muted apps	已静音的应用
 NET	网络
 NPU	NPU
 Narrator	讲述人
-Nature	自然
 Nearby sharing	就近共享
 Needs Office or LibreOffice (free)	需要 Office 或 LibreOffice（免费）
 Needs a password: opening Windows' Wi-Fi list	需要密码：正在打开 Windows 的 WLAN 列表
@@ -386,7 +377,6 @@ Paste on click	单击即粘贴
 Pause notch	暂停刘海
 Paused	已暂停
 Permission wasn't given	未获得许可
-Photos	照片
 Pick an area or a window, from any app	在任何应用中选择区域或窗口
 Pin to taskbar	固定到任务栏
 Pinned items are always kept	已固定的项目始终保留
@@ -506,7 +496,6 @@ Some files are still in use: {}	部分文件仍在使用中：{}
 Sound	声音
 Sound devices	声音设备
 Sound output	声音输出
-Space	太空
 Space between an island dock and the screen edge	灵动岛样式程序坞与屏幕边缘的间距
 Speakers	扬声器
 Start	开始
@@ -548,7 +537,6 @@ The dock sits in the middle of this edge	程序坞位于此边缘的中间
 The last ones show here	最近的截图会显示在这里
 The link didn't answer: check the internet connection, or copy it again.	链接无响应：请检查网络连接，或重新复制。
 The notch already shows the time when nothing is playing	未播放时，刘海已会显示时间
-The picture service didn't answer	图片服务无响应
 The shelf is full	文件架已满
 The update couldn't be put in place. Nothing has changed.	无法应用更新。未做任何更改。
 The update is being fetched again	正在重新下载更新
@@ -562,7 +550,6 @@ Then go to another folder or app and drag them out again	然后切换到其他�
 There is no room for the pictures	没有空间存放图片
 There is no room to work in	无法创建临时文件夹
 There is no update	没有可用更新
-There is no wallpaper of your own to go back to	没有可恢复的你自己的壁纸
 These never pop up	这些应用的通知不会在灵动岛弹出
 Thin line	细线
 Thin line thickness	细线粗细
@@ -580,7 +567,6 @@ To drag out again anywhere	可随时拖出到任意位置
 To {}  ·  {}%	转换为 {}  ·  {}%
 Today	今天
 Today {} to {}	今天 {} 至 {}
-Today's	今日
 Tomorrow	明天
 Tools	工具
 Top	顶部
@@ -646,7 +632,6 @@ Windows couldn't switch the display mode	Windows 无法切换显示模式
 Windows didn't allow it just now	Windows 刚刚未允许此操作
 Windows didn't change the mobile hotspot	Windows 未更改移动热点
 Windows didn't take the certificate	Windows 未接受该证书
-Windows didn't take the picture	Windows 未接受该图片
 Windows didn't turn {} on	Windows 未能开启 {}
 Windows features	Windows 功能
 Windows has no support for this file's format	Windows 不支持此文件的格式
@@ -669,7 +654,6 @@ You're all caught up	已全部查看
 Your calendars	你的日历
 Your info	帐户信息
 Your {} minute timer	你的 {} 分钟计时器
-Yours	你的
 admin	管理员
 min	分钟
 not on this PC yet	尚未下载到此电脑
@@ -852,3 +836,14 @@ Open apps	当前打开的应用
 Paste name	粘贴名称
 The clipboard has no app name.	剪贴板中没有应用名称。
 These apps never hide the island	这些应用不会触发全屏隐藏
+Default	默认壁纸
+Loading Wallpaper Engine…	正在加载 Wallpaper Engine…
+No wallpapers in this category	该分类下暂无壁纸
+Scene	场景
+That wallpaper is no longer on disk	该壁纸文件已不存在
+Video	视频
+Wallpaper Engine didn't answer	Wallpaper Engine 未响应
+Wallpaper Engine didn't take the wallpaper	Wallpaper Engine 切换壁纸失败
+Wallpaper Engine was not found on this PC	未在本机找到 Wallpaper Engine
+Web	网页
+Workshop	创意工坊

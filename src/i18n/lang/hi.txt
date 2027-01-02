@@ -27,7 +27,6 @@ Alt+`	Alt+`
 Alt+Space	Alt+Space
 Always	हमेशा
 Animation speed	एनिमेशन गति
-Anime	एनीमे
 App	ऐप
 Appearance	रूप
 Apps listed in the Task Manager tab	कार्य प्रबंधक टैब में दिखने वाले ऐप्स
@@ -86,7 +85,6 @@ Changing…	बदला जा रहा है…
 Check for updates	अपडेट की जाँच करें
 Checking the link…	लिंक जाँचा जा रहा है…
 Choose files	फ़ाइलें चुनें
-City	शहर
 Clear	साफ़ करें
 Clear all	सभी साफ़ करें
 Clear all?	सभी साफ़ करें?
@@ -126,9 +124,6 @@ Copy the ICS link, then press Paste link.	ICS लिंक कॉपी कर�
 Copy the link, then press Paste link.	लिंक कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
 Copy “Secret address in iCal format”, then press Paste link.	“Secret address in iCal format” कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
 Couldn't be opened	खोला नहीं जा सका
-Couldn't keep a copy of your own wallpaper, so nothing was changed	आपके अपने वॉलपेपर की कॉपी नहीं रखी जा सकी, इसलिए कुछ नहीं बदला गया
-Couldn't save the picture	चित्र सहेजा नहीं जा सका
-Couldn't save the picture: {}	चित्र सहेजा नहीं जा सका: {}
 Counts an app's new notifications on its icon	ऐप के आइकन पर उसकी नई सूचनाओं की गिनती दिखाता है
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
@@ -188,8 +183,6 @@ Gap from edge	किनारे से दूरी
 Gap from top	ऊपर से दूरी
 General	सामान्य
 Get LibreOffice	LibreOffice पाएँ
-Getting today's pictures…	आज के चित्र लाए जा रहे हैं…
-Ghibli	Ghibli
 GitHub couldn't be asked	GitHub से पूछा नहीं जा सका
 Glass	ग्लास
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook या Todoist, उनके गुप्त लिंक से
@@ -273,7 +266,6 @@ Microphone is muted	माइक्रोफ़ोन म्यूट है
 Microphone mute	माइक्रोफ़ोन म्यूट
 Microphone on the dock	डॉक पर माइक्रोफ़ोन
 Middle-click closes an app	मिडिल-क्लिक से ऐप बंद होता है
-Minimal	न्यूनतम
 Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ
 Mobile hotspot	मोबाइल हॉटस्पॉट
 Mobile hotspot isn't available on this connection	इस कनेक्शन पर मोबाइल हॉटस्पॉट उपलब्ध नहीं है
@@ -294,7 +286,6 @@ Muted apps	म्यूट किए गए ऐप्स
 NET	नेटवर्क
 NPU	NPU
 Narrator	कथावाचक
-Nature	प्रकृति
 Nearby sharing	आस-पास साझाकरण
 Needs Office or LibreOffice (free)	Office या LibreOffice (निःशुल्क) चाहिए
 Needs a password: opening Windows' Wi-Fi list	पासवर्ड चाहिए: Windows की Wi-Fi सूची खोली जा रही है
@@ -386,7 +377,6 @@ Paste on click	क्लिक पर पेस्ट करें
 Pause notch	नॉच रोकें
 Paused	रुका हुआ
 Permission wasn't given	अनुमति नहीं दी गई
-Photos	फ़ोटो
 Pick an area or a window, from any app	किसी भी ऐप से क्षेत्र या विंडो चुनें
 Pin to taskbar	टास्कबार पर पिन करें
 Pinned items are always kept	पिन किए गए आइटम हमेशा रखे जाते हैं
@@ -506,7 +496,6 @@ Some files are still in use: {}	कुछ फ़ाइलें अभी भी
 Sound	ध्वनि
 Sound devices	साउंड डिवाइस
 Sound output	ध्वनि आउटपुट
-Space	अंतरिक्ष
 Space between an island dock and the screen edge	आइलैंड डॉक और स्क्रीन के किनारे के बीच की दूरी
 Speakers	स्पीकर
 Start	प्रारंभ
@@ -548,7 +537,6 @@ The dock sits in the middle of this edge	डॉक इस किनारे क
 The last ones show here	हाल के स्क्रीनशॉट यहाँ दिखेंगे
 The link didn't answer: check the internet connection, or copy it again.	लिंक ने जवाब नहीं दिया: इंटरनेट कनेक्शन जाँचें या इसे फिर से कॉपी करें।
 The notch already shows the time when nothing is playing	कुछ न चलने पर नॉच पहले से समय दिखाता है
-The picture service didn't answer	चित्र सेवा ने जवाब नहीं दिया
 The shelf is full	शेल्फ़ भर गया है
 The update couldn't be put in place. Nothing has changed.	अपडेट लागू नहीं किया जा सका। कुछ नहीं बदला।
 The update is being fetched again	अपडेट फिर से लाया जा रहा है
@@ -562,7 +550,6 @@ Then go to another folder or app and drag them out again	फिर किसी 
 There is no room for the pictures	चित्रों के लिए जगह नहीं है
 There is no room to work in	अस्थायी फ़ोल्डर नहीं बनाया जा सका
 There is no update	कोई अपडेट नहीं है
-There is no wallpaper of your own to go back to	वापस जाने के लिए आपका अपना कोई वॉलपेपर नहीं है
 These never pop up	इन ऐप्स की सूचनाएँ आइलैंड पर पॉप अप नहीं होंगी
 Thin line	पतली लाइन
 Thin line thickness	पतली लाइन की मोटाई
@@ -580,7 +567,6 @@ To drag out again anywhere	कहीं भी फिर से बाहर ख
 To {}  ·  {}%	{} में  ·  {}%
 Today	आज
 Today {} to {}	आज {} से {}
-Today's	आज का
 Tomorrow	कल
 Tools	टूल्स
 Top	ऊपर
@@ -646,7 +632,6 @@ Windows couldn't switch the display mode	Windows डिस्प्ले मो
 Windows didn't allow it just now	Windows ने अभी इसकी अनुमति नहीं दी
 Windows didn't change the mobile hotspot	Windows ने मोबाइल हॉटस्पॉट नहीं बदला
 Windows didn't take the certificate	Windows ने प्रमाणपत्र स्वीकार नहीं किया
-Windows didn't take the picture	Windows ने चित्र स्वीकार नहीं किया
 Windows didn't turn {} on	Windows ने {} चालू नहीं किया
 Windows features	Windows सुविधाएँ
 Windows has no support for this file's format	Windows इस फ़ाइल के फ़ॉर्मेट का समर्थन नहीं करता
@@ -669,7 +654,6 @@ You're all caught up	आपने सब देख लिया
 Your calendars	आपके कैलेंडर
 Your info	आपकी जानकारी
 Your {} minute timer	आपका {} मिनट का टाइमर
-Yours	आपका
 admin	व्यवस्थापक
 min	मिनट
 not on this PC yet	अभी इस PC पर नहीं
@@ -852,3 +836,14 @@ Open apps	खुले ऐप्स
 Paste name	नाम पेस्ट करें
 The clipboard has no app name.	क्लिपबोर्ड में कोई ऐप नाम नहीं है।
 These apps never hide the island	ये ऐप्स कभी आइलैंड को नहीं छिपाते
+Default	डिफ़ॉल्ट
+Loading Wallpaper Engine…	Wallpaper Engine लोड हो रहा है…
+No wallpapers in this category	इस श्रेणी में कोई वॉलपेपर नहीं है
+Scene	सीन
+That wallpaper is no longer on disk	वह वॉलपेपर अब डिस्क पर नहीं है
+Video	वीडियो
+Wallpaper Engine didn't answer	Wallpaper Engine ने जवाब नहीं दिया
+Wallpaper Engine didn't take the wallpaper	Wallpaper Engine ने वॉलपेपर लागू नहीं किया
+Wallpaper Engine was not found on this PC	इस पीसी पर Wallpaper Engine नहीं मिला
+Web	वेब
+Workshop	वर्कशॉप

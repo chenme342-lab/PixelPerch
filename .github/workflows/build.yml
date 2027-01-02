@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/fullscreen-ignore
+      - feat/wallpaper-engine
   workflow_dispatch:
 
 permissions:

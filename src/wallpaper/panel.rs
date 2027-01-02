@@ -1,5 +1,5 @@
-//! The Wallpapers tab: the sections' chips, and two rows of pictures that
-//! scroll sideways.
+//! The Wallpapers tab: Wallpaper Engine categories and two rows of local
+//! wallpaper cards that scroll sideways.
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -9,11 +9,11 @@ use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use windows::Win32::System::SystemInformation::GetTickCount64;
 
 use super::sources::{Picture, SECTIONS, Section};
-use crate::i18n::tr;
 use super::{News, Pick, choose, daily, look, screen_size};
 use crate::calendar::dates::Day;
 use crate::config::{Rgba, Theme};
 use crate::events::AppEvent;
+use crate::i18n::tr;
 use crate::layout::RectF;
 use crate::log;
 use crate::panels::{Ctx, Panel, PanelId};
@@ -26,7 +26,7 @@ const HEAD_H: f32 = 28.0;
 const GAP: f32 = 8.0;
 const ROWS: usize = 2;
 const RADIUS: f32 = 12.0;
-/// The ring around the one on the desktop.
+/// The ring around the currently active wallpaper.
 const RING: f32 = 2.5;
 const WHEEL_STEP: f32 = 90.0;
 const SWITCH: (f32, f32) = (30.0, 17.0);
@@ -37,14 +37,14 @@ const CHIP_PAD: f32 = 8.0;
 const CHIP_PAD_MIN: f32 = 2.5;
 const CHIP_TEXT: f32 = 11.5;
 const CHIP_GAP: f32 = 2.0;
-/// The list is looked up again after this long, and sooner after a failure.
-const FRESH_MS: u64 = 2 * 60 * 60_000;
-const RETRY_MS: u64 = 20_000;
+/// Re-scan local Wallpaper Engine directory after this long.
+const FRESH_MS: u64 = 15_000;
+const RETRY_MS: u64 = 5_000;
 
 const GLYPH_CHECK: char = '\u{E73E}';
 const GLYPH_EMPTY: char = '\u{E91B}';
 const EMPTY: Rgba = Rgba(0x22, 0x22, 0x26, 0xFF);
-const SHADE: Rgba = Rgba(0x00, 0x00, 0x00, 0x8C);
+const SHADE: Rgba = Rgba(0x00, 0x00, 0x00, 0x9C);
 const TROUBLE: Rgba = Rgba(0x14, 0x14, 0x16, 0xEE);
 const WHITE: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0xFF);
 
@@ -61,7 +61,7 @@ pub enum WallAction {
 struct Shelf {
     pictures: Vec<Picture>,
     looking: bool,
-    /// When (and on which day) it was last looked up, and whether that worked.
+    /// When (and on which day) it was last scanned, and whether that worked.
     looked: Option<(u64, i64, bool)>,
     scroll: f32,
 }
@@ -69,13 +69,13 @@ struct Shelf {
 /// One change at a time; of the clicks made meanwhile the last one counts.
 #[derive(Default)]
 struct Changes {
-    /// Being put up now.
+    /// Being applied now.
     running: Option<Pick>,
     next: Option<Pick>,
 }
 
 impl Changes {
-    /// The picture to start with now, if none is being put up.
+    /// The wallpaper to start with now, if none is being applied.
     fn click(&mut self, pick: &Pick) -> Option<Pick> {
         if self.running.is_none() {
             self.running = Some(pick.clone());
@@ -108,13 +108,13 @@ pub struct WallPanel {
     current: Option<Pick>,
     changes: Changes,
     trouble: Option<String>,
-    /// The picture of the day: when it was last seen to, and for what.
+    /// Daily switch: when it was last checked, and for which section.
     daily_at: Option<(u64, i64, Section)>,
     daily_running: bool,
-    /// The section a new picture comes from every day, if that is on.
+    /// The section a new wallpaper comes from every day, if that is on.
     daily: Option<Section>,
     size: (u32, u32),
-    /// One for each time it opens, so the reading for an earlier one stops.
+    /// One for each time it opens, so reading for an earlier one stops.
     open: Arc<AtomicBool>,
 }
 
@@ -127,14 +127,12 @@ fn stale(last: Option<(u64, i64, bool)>, now: u64, today: i64) -> bool {
 }
 
 fn daily_due(last: Option<(u64, i64, Section)>, now: u64, today: i64, section: Section) -> bool {
-    last.is_none_or(|(at, day, s)| day != today || s != section || now.saturating_sub(at) >= FRESH_MS)
+    last.is_none_or(|(at, day, s)| day != today || s != section || now.saturating_sub(at) >= 2 * 60 * 60_000)
 }
 
-/// The cards in order: today's picture, the user's own under it, the rest.
+/// The cards in order for the current Wallpaper Engine category.
 fn cards(pictures: &[Picture]) -> Vec<Pick> {
-    let mut out: Vec<Pick> = pictures.iter().map(|p| Pick::Picture(p.id.clone())).collect();
-    out.insert(out.len().min(1), Pick::Yours);
-    out
+    pictures.iter().map(|p| Pick::Picture(p.id.clone())).collect()
 }
 
 /// The chips' padding and text size, so that `n` of them with `text` of names
@@ -177,7 +175,7 @@ impl WallPanel {
         self.shelves.entry(self.section).or_default()
     }
 
-    /// The chips on the left, the section's switch on the right.
+    /// The chips on the left, the section's Daily switch on the right.
     fn draw_head(&self, p: &mut Painter, r: RectF, theme: &Theme, hits: &mut Vec<HitRegion>) {
         let (sw, sh) = SWITCH;
         let on = self.daily == Some(self.section);
@@ -195,7 +193,6 @@ impl WallPanel {
         hits.push(HitRegion { rect: both, action: Action::Wall(WallAction::ToggleDaily), drag: false });
 
         let st = TextStyle { size: CHIP_TEXT, weight: 600, align: Align::Center, ..TextStyle::default() };
-        // A little more than measured: each width is rounded up below.
         let names: f32 = SECTIONS.iter().map(|(_, _, name)| p.text_width(tr(name), &st) + 1.0).sum();
         let (pad, size) = chip_fit(names, SECTIONS.len(), words.x - r.x);
         let st = TextStyle { size, ..st };
@@ -220,7 +217,6 @@ impl WallPanel {
 
     /// What went wrong, over the cards' lower edge.
     fn draw_trouble(&self, p: &mut Painter, r: RectF, words: &str) {
-        // Made in English on a worker thread: shown in the current language.
         let words = tr(words);
         let st = TextStyle { size: 12.0, weight: 600, color: WHITE, align: Align::Center, ..TextStyle::default() };
         let w = (p.text_width(words, &st).ceil() + 28.0).min(r.w);
@@ -229,7 +225,7 @@ impl WallPanel {
         p.text(words, pill, &st);
     }
 
-    fn draw_card(&self, p: &mut Painter, r: RectF, pick: &Pick, todays: bool, theme: &Theme) {
+    fn draw_card(&self, p: &mut Painter, r: RectF, pick: &Pick, title: &str, theme: &Theme) {
         let on = self.current.as_ref() == Some(pick);
         let inner = if on {
             p.round_rect(r, RADIUS, theme.accent);
@@ -242,24 +238,19 @@ impl WallPanel {
             Some(b) => p.image(b, inner, radius),
             None => {
                 if on {
-                    // Or the ring's colour would fill the card.
                     p.round_rect(inner, radius, EMPTY);
                 }
                 p.round_rect(inner, radius, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x18));
                 p.icon(GLYPH_EMPTY, inner, 16.0, theme.subtext);
             }
         }
-        let name = match pick {
-            Pick::Yours => Some(tr("Yours")),
-            Pick::Picture(_) if todays => Some(tr("Today's")),
-            Pick::Picture(_) => None,
-        };
-        let small = TextStyle { size: 10.5, weight: 600, color: WHITE, align: Align::Center, ..TextStyle::default() };
-        if let Some(name) = name {
-            let w = p.text_width(name, &small).ceil() + 14.0;
-            let tag = RectF { x: r.x + 7.0, y: r.y + r.h - 25.0, w, h: 18.0 };
+        let small = TextStyle { size: 10.5, weight: 600, color: WHITE, align: Align::Left, ..TextStyle::default() };
+        if !title.is_empty() {
+            let max_w = (r.w - 14.0).max(20.0);
+            let tw = (p.text_width(title, &small).ceil() + 12.0).min(max_w);
+            let tag = RectF { x: r.x + 7.0, y: r.y + r.h - 24.0, w: tw, h: 18.0 };
             p.round_rect(tag, 9.0, SHADE);
-            p.text(name, tag, &small);
+            p.text(title, RectF { x: tag.x + 6.0, w: (tag.w - 12.0).max(8.0), ..tag }, &small);
         }
         if on {
             let c = RectF { x: r.x + r.w - 25.0, y: r.y + 7.0, w: 18.0, h: 18.0 };
@@ -268,22 +259,25 @@ impl WallPanel {
         }
         if self.changes.marked() == Some(pick) {
             p.round_rect(r, RADIUS, SHADE);
-            p.text(tr("Changing…"), r, &TextStyle { size: 12.0, ..small });
+            p.text(tr("Changing…"), r, &TextStyle { size: 12.0, align: Align::Center, ..small });
         }
     }
 
-    /// Nothing to show but the user's own wallpaper.
+    /// Empty state while scanning or when no wallpapers exist in this category.
     fn draw_empty(&self, p: &mut Painter, r: RectF, theme: &Theme, hits: &mut Vec<HitRegion>) {
         let mid = r.y + r.h / 2.0;
         let st = TextStyle { size: 12.5, color: theme.subtext, align: Align::Center, ..TextStyle::default() };
         if self.shelves.get(&self.section).is_none_or(|s| s.looking) {
-            p.text(tr("Getting today's pictures…"), RectF { y: mid - 10.0, h: 20.0, ..r }, &st);
+            p.text(tr("Loading Wallpaper Engine…"), RectF { y: mid - 10.0, h: 20.0, ..r }, &st);
             return;
+        }
+        if self.trouble.is_none() {
+            p.text(tr("No wallpapers in this category"), RectF { y: mid - 26.0, h: 20.0, ..r }, &st);
         }
         let label = tr("Try again");
         let bst = TextStyle { weight: 600, color: theme.text, ..st };
         let bw = (p.text_width(label, &bst).ceil() + 28.0).max(100.0);
-        let b = RectF { x: r.x + r.w / 2.0 - bw / 2.0, y: mid - 15.0, w: bw, h: 30.0 };
+        let b = RectF { x: r.x + r.w / 2.0 - bw / 2.0, y: mid + 2.0, w: bw, h: 30.0 };
         p.round_rect(b, 15.0, Rgba(theme.text.0, theme.text.1, theme.text.2, 0x24));
         p.text(label, b, &bst);
         hits.push(HitRegion { rect: b, action: Action::Wall(WallAction::Retry), drag: false });
@@ -312,7 +306,6 @@ impl WallPanel {
         daily(ctx.tx.clone(), section, screen_size());
     }
 
-    /// The switch: this section gives a new picture every day, or none does.
     fn toggle_daily(&mut self, ctx: &Ctx) {
         let on = self.daily != Some(self.section);
         let saved = save_key("wallpapers", "from", &format!("\"{}\"", self.section.name()))
@@ -357,7 +350,6 @@ impl WallPanel {
             News::Daily(r) => {
                 self.daily_running = false;
                 if let Err(e) = r {
-                    // Looked for again with the next tick.
                     self.daily_at = None;
                     self.trouble = Some(e.clone());
                 }
@@ -384,7 +376,6 @@ impl Panel for WallPanel {
     }
 
     fn on_close(&mut self, _ctx: &mut Ctx) {
-        // The pictures are read again when next opened.
         self.open.store(false, Ordering::Relaxed);
         self.thumbs = HashMap::new();
     }
@@ -401,6 +392,7 @@ impl Panel for WallPanel {
             }
             return;
         }
+        let titles: Vec<String> = shelf.pictures.iter().map(|pic| pic.title.clone()).collect();
         let cards = cards(&shelf.pictures);
         shelf.scroll = shelf.scroll.clamp(0.0, max_scroll(cards.len(), strip));
         crate::ui::scroll::report(strip, shelf.scroll, strip.w + max_scroll(cards.len(), strip), true, WHEEL_STEP);
@@ -409,7 +401,8 @@ impl Panel for WallPanel {
         for (i, pick) in cards.iter().enumerate() {
             let r = card_rect(i, strip, scroll);
             if let Some(seen) = visible(r, strip) {
-                self.draw_card(p, r, pick, i == 0, &theme);
+                let title = titles.get(i).map_or("", String::as_str);
+                self.draw_card(p, r, pick, title, &theme);
                 hits.push(HitRegion { rect: seen, action: Action::Wall(WallAction::Choose(pick.clone())), drag: false });
             }
         }
@@ -486,14 +479,14 @@ mod tests {
     const AREA: RectF = RectF { x: 10.0, y: 40.0, w: 500.0, h: 168.0 };
 
     fn pics(n: usize) -> Vec<Picture> {
-        (0..n).map(|i| Picture { id: format!("p{i}"), title: String::new() }).collect()
+        (0..n).map(|i| Picture { id: format!("ws-{i}"), title: format!("Wallpaper {i}") }).collect()
     }
 
     #[test]
-    fn your_own_wallpaper_sits_under_the_newest() {
+    fn cards_match_pictures_in_order() {
         let c = cards(&pics(3));
-        assert_eq!((&c[0], &c[1], c.len()), (&Pick::Picture("p0".into()), &Pick::Yours, 4));
-        assert_eq!(cards(&[]), [Pick::Yours]);
+        assert_eq!(c, [Pick::Picture("ws-0".into()), Pick::Picture("ws-1".into()), Pick::Picture("ws-2".into())]);
+        assert!(cards(&[]).is_empty());
         let (a, b) = (card_rect(0, AREA, 0.0), card_rect(1, AREA, 0.0));
         assert!(a.x == b.x && b.y == a.y + a.h + GAP && b.y + b.h <= AREA.y + AREA.h + 0.01);
     }
@@ -508,13 +501,12 @@ mod tests {
 
     #[test]
     fn of_quick_clicks_the_last_one_wins() {
-        let (a, b, c) = (Pick::Picture("a".into()), Pick::Picture("b".into()), Pick::Yours);
+        let (a, b, c) = (Pick::Picture("a".into()), Pick::Picture("b".into()), Pick::Picture("c".into()));
         let mut ch = Changes::default();
         assert_eq!(ch.click(&a), Some(a.clone()));
         assert_eq!((ch.click(&b), ch.click(&c)), (None, None));
         assert_eq!(ch.marked(), Some(&c));
         assert_eq!((ch.done(), ch.done()), (Some(c), None));
-        // Back to the one being put up: nothing more to do after it.
         ch.click(&a);
         ch.click(&b);
         ch.click(&a);
@@ -538,31 +530,13 @@ mod tests {
 
     #[test]
     fn the_daily_picture_is_due_once_a_day_and_when_its_section_changes() {
-        let last = Some((0, 7, Section::Calm));
-        assert!(daily_due(None, 0, 7, Section::Calm) && !daily_due(last, 1, 7, Section::Calm));
-        assert!(daily_due(last, 1, 8, Section::Calm) && daily_due(last, 1, 7, Section::Space));
-    }
-
-    #[test]
-    #[ignore = "a picture for the README"]
-    fn picture_wallpapers() {
-        use crate::ui::painter::shot;
-        let mut w = WallPanel::new();
-        w.shelf().pictures = pics(9);
-        w.daily = Some(w.section);
-        w.current = Some(Pick::Picture("p0".into()));
-        shot::tab(PanelId::Wallpapers, |p, area, hits| {
-            for (i, pick) in cards(&pics(9)).into_iter().enumerate() {
-                let look = shot::landscape(p, 320, 180, i);
-                w.thumbs.insert(pick, look);
-            }
-            w.draw(p, area, hits);
-        });
+        let last = Some((0, 7, Section::Workshop));
+        assert!(daily_due(None, 0, 7, Section::Workshop) && !daily_due(last, 1, 7, Section::Workshop));
+        assert!(daily_due(last, 1, 8, Section::Workshop) && daily_due(last, 1, 7, Section::Scene));
     }
 
     #[test]
     fn the_sections_stay_clear_of_the_switch_at_any_width() {
-        // The narrowest island in Settings, the usual one, a wide one.
         for w in [464.0, 504.0, 528.0, 760.0] {
             let mut hits = Vec::new();
             crate::ui::painter::shot::take(&format!("wall-head-{w}"), w as u32, 28, |p| {

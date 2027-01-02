@@ -32,7 +32,6 @@ Alt+`
 Always
 Always show clock in fullscreen
 Animation speed
-Anime
 App
 Appearance
 Apps
@@ -77,7 +76,6 @@ Changing…
 Check for updates
 Checking the link…
 Choose files
-City
 Clear
 Clear all
 Clear all?
@@ -126,9 +124,6 @@ Copy the ICS link, then press Paste link.
 Copy the link, then press Paste link.
 Copy “Secret address in iCal format”, then press Paste link.
 Couldn't be opened
-Couldn't keep a copy of your own wallpaper, so nothing was changed
-Couldn't save the picture
-Couldn't save the picture: {}
 Counts an app's new notifications on its icon
 Ctrl+Print Screen
 Ctrl+Shift+S
@@ -143,6 +138,7 @@ Data usage
 Date and time
 Date on the island's clock
 Day and month
+Default
 Default apps
 Delete it?
 Delete settings and history too
@@ -209,8 +205,6 @@ Gap from edge
 Gap from top
 General
 Get LibreOffice
-Getting today's pictures…
-Ghibli
 GitHub couldn't be asked
 Glass
 Good afternoon, {}
@@ -297,6 +291,7 @@ Light under the pointer
 Line on Show desktop
 Links
 Live captions
+Loading Wallpaper Engine…
 Loading controls…
 Local Security Policy
 Local account
@@ -325,7 +320,6 @@ Microphone mute
 Microphone on the dock
 Microsoft account
 Middle-click closes an app
-Minimal
 Mirror Windows notifications in the island
 Mobile hotspot
 Mobile hotspot isn't available on this connection
@@ -350,7 +344,6 @@ My Microsoft account
 NET
 NPU
 Narrator
-Nature
 Nearby sharing
 Needs Office or LibreOffice (free)
 Needs a password: opening Windows' Wi-Fi list
@@ -381,6 +374,7 @@ No paired devices
 No place by that name
 No screenshot
 No sound device
+No wallpapers in this category
 No wireless displays found
 None. Pick an open app below, or paste its name.
 None. Use the bell-off button on a notification to mute its app.
@@ -468,7 +462,6 @@ Paste on click
 Pause notch
 Paused
 Permission wasn't given
-Photos
 Pick an area or a window, from any app
 Pin lyrics
 Pin lyrics over maximised windows
@@ -538,6 +531,7 @@ Saved just now
 Saved {} ago
 Saved. Anyone who has the file can read the notes in it.
 Say Yes when Windows asks
+Scene
 Screen
 Screen time
 Screen {}
@@ -590,7 +584,6 @@ Sound
 Sound devices
 Sound on the dock
 Sound output
-Space
 Space between an island dock and the screen edge
 Speakers
 Start
@@ -634,6 +627,7 @@ That kind of file can't be converted
 That link gives a web page, not a calendar: copy the secret (iCal) address.
 That picture couldn't be written
 That time is over
+That wallpaper is no longer on disk
 The AI apps on this PC are all in the AI tab.
 The AI tab is full: hide one to add another.
 The Windows logo in your accent colour, or in Windows' blue
@@ -649,7 +643,6 @@ The light square behind the icon you point at
 The link didn't answer: check the internet connection, or copy it again.
 The notch already shows the time when nothing is playing
 The one playing
-The picture service didn't answer
 The shelf is full
 The update couldn't be put in place. Nothing has changed.
 The update is being fetched again
@@ -664,7 +657,6 @@ Then go to another folder or app and drag them out again
 There is no room for the pictures
 There is no room to work in
 There is no update
-There is no wallpaper of your own to go back to
 These apps never hide the island
 These never pop up
 Thin line
@@ -687,7 +679,6 @@ To drag out again anywhere
 To {}  ·  {}%
 Today
 Today {} to {}
-Today's
 Todo
 Tomorrow
 Tools
@@ -724,6 +715,7 @@ Updates come from the Microsoft Store
 Use PixelPerch's taskbar
 VPN
 Version {}
+Video
 View account
 View my benefits
 Violet
@@ -735,8 +727,12 @@ Volume with the wheel
 Volume, Wi-Fi and more in one click
 Wait for this one first
 Wallpaper
+Wallpaper Engine didn't answer
+Wallpaper Engine didn't take the wallpaper
+Wallpaper Engine was not found on this PC
 Wallpapers
 Weather
+Web
 Website
 Weekday
 What drops down from the island
@@ -776,7 +772,6 @@ Windows couldn't switch the display mode
 Windows didn't allow it just now
 Windows didn't change the mobile hotspot
 Windows didn't take the certificate
-Windows didn't take the picture
 Windows didn't turn {} on
 Windows features
 Windows go under the dock
@@ -799,6 +794,7 @@ With the Windows key too
 Without it, right-click the island for Settings and Quit
 Without it, the strip lights up only under the pointer
 Working on it…
+Workshop
 Write something down…
 W{}
 Year
@@ -807,7 +803,6 @@ You're all caught up
 Your calendars
 Your info
 Your {} minute timer
-Yours
 admin
 min
 not on this PC yet
